@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b09">
+  <title>VEXOPVP | Minecraft Network</title>
+  <meta name="description" content="وب‌سایت رسمی سرور ماینکرفت VEXOPVP">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="glow glow-one"></div><div class="glow glow-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#home"><span class="brand-mark">V</span><span>VEXO<span class="green">PVP</span></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو">☰</button>
+    <nav id="nav">
+      <a href="#home">خانه</a>
+      <a href="#modes">گیم‌مودها</a>
+      <a href="#store">فروشگاه</a>
+      <a href="#community">ارتباط با ما</a>
+    </nav>
+    <a class="nav-cta" href="#store">فروشگاه <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> MINECRAFT NETWORK</div>
+        <h1>وارد میدان شو.<br><span class="gradient">قدرتت رو ثابت کن.</span></h1>
+        <p>به دنیای VEXOPVP خوش اومدی؛ جایی برای رقابت، تمرین و ساختن لحظه‌های فراموش‌نشدنی.</p>
+        <div class="hero-actions">
+          <button class="btn primary" id="copyIp">کپی آدرس سرور <span>⧉</span></button>
+          <a class="btn secondary" href="#modes">گیم‌مودها <span>←</span></a>
+        </div>
+        <div class="server-address"><span class="status-dot" id="statusDot"></span><span id="serverAddress">آدرس سرور تنظیم نشده</span><small id="statusText">در حال بررسی وضعیت...</small></div>
+      </div>
+      <div class="hero-art" aria-label="VEXOPVP graphic">
+        <div class="ring ring-a"></div><div class="ring ring-b"></div>
+        <div class="hero-emblem"><span>V</span><small>VEXOPVP</small></div>
+        <div class="floating-tag tag-top">PVP <b>ARENA</b></div>
+        <div class="floating-tag tag-bottom">PLAY <b>TO WIN</b></div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <article class="stat-card"><span class="stat-icon">●</span><div><strong id="playerCount">—</strong><small>پلیر آنلاین</small></div></article>
+      <article class="stat-card"><span class="stat-icon">◈</span><div><strong id="serverState">در حال بررسی</strong><small>وضعیت سرور</small></div></article>
+      <article class="stat-card"><span class="stat-icon">⌁</span><div><strong>JAVA</strong><small>نسخه سرور</small></div></article>
+    </section>
+
+    <section class="section" id="modes">
+      <div class="section-heading"><div><span class="eyebrow">CHOOSE YOUR FIGHT</span><h2>گیم‌مودهای <span class="green">VEXO</span></h2></div><p>برای هر سبک بازی، یک میدان رقابت آماده است.</p></div>
+      <div class="mode-grid">
+        <article class="mode-card"><div class="mode-symbol">✦</div><span class="mode-label">01 / COMBAT</span><h3>Crystal PvP</h3><p>مهارت، سرعت و تصمیم‌گیری در نبردهای کریستالی.</p><span class="mode-line"></span></article>
+        <article class="mode-card"><div class="mode-symbol">⚔</div><span class="mode-label">02 / COMBAT</span><h3>Mace PvP</h3><p>قدرت ضربه و زمان‌بندی دقیق؛ آماده نبرد باش.</p><span class="mode-line"></span></article>
+        <article class="mode-card"><div class="mode-symbol">◇</div><span class="mode-label">03 / SURVIVAL</span><h3>DiamondSMP</h3><p>ماجراجویی، پیشرفت و رقابت در دنیای بقا.</p><span class="mode-line"></span></article>
+      </div>
+    </section>
+
+    <section class="store-section" id="store">
+      <div class="store-content"><span class="eyebrow">UPGRADE YOUR EXPERIENCE</span><h2>فروشگاه <span class="green">VEXOPVP</span></h2><p>به‌زودی می‌تونی رنک‌ها و آیتم‌های ویژه سرور رو از این قسمت ببینی و تهیه کنی.</p><div class="coming-soon"><span class="pulse"></span> رنک‌ها به‌زودی اضافه می‌شن</div></div>
+      <div class="store-placeholder"><div class="lock">♜</div><strong>RANKS & PERKS</strong><small>COMING SOON</small></div>
+    </section>
+
+    <section class="community" id="community"><span class="eyebrow">JOIN THE COMMUNITY</span><h2>آماده‌ای وارد <span class="green">VEXOPVP</span> بشی؟</h2><p>آدرس سرور رو کپی کن و به ما ملحق شو.</p><button class="btn primary" id="copyIpBottom">کپی آدرس سرور ⧉</button></section>
+  </main>
+
+  <footer><a class="brand" href="#home"><span class="brand-mark">V</span><span>VEXO<span class="green">PVP</span></span></a><span>© 2026 VEXOPVP Network. All rights reserved.</span><a href="#home">بازگشت به بالا ↑</a></footer>
+  <div class="toast" id="toast">آدرس سرور کپی شد!</div>
+  <script src="script.js"></script>
+</body>
+</html>
