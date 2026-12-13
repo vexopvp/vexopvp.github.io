@@ -1,5 +1,5 @@
 // آدرس سرور ماینکرفت را اینجا وارد کن؛ مثال: play.example.com
-const SERVER_IP = "YOUR_SERVER_IP";
+const SERVER_IP = "vexopvp.tgmc.ir";
 const API_URL = `https://api.mcsrvstat.us/3/${encodeURIComponent(SERVER_IP)}`;
 
 const $ = (id) => document.getElementById(id);
