@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070b09">
+  <link rel="icon" type="image/png" sizes="512x512" href="apple-touch-icon.png">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+  <title>VEXOPVP — Practice Modern</title>
+  <meta name="description" content="VEXOPVP Practice Modern Minecraft Network | Java 1.21.11">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="noise"></div><div class="orb orb-one"></div><div class="orb orb-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="VEXOPVP home"><span class="brand-mark">V</span><span>VEXO<span class="green">PVP</span></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو">☰</button>
+    <nav id="nav"><a href="#home">خانه</a><a href="#live">وضعیت سرور</a><a href="#modes">گیم‌مود</a><a href="#voice">ویس چت</a><a href="#ranks">رنک‌ها</a><a href="#community">ارتباط</a></nav>
+    <a class="nav-cta" href="#live">LIVE STATUS <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> NEXT-GEN MINECRAFT NETWORK</div>
+        <h1>PLAY DIFFERENT.<br><span class="gradient">FIGHT BETTER.</span></h1>
+        <p>به VEXOPVP خوش اومدی؛ جایی برای تمرین حرفه‌ای، رقابت واقعی و ساختن لحظه‌های فراموش‌نشدنی.</p>
+        <div class="hero-actions">
+          <button class="btn primary" id="copyIp">کپی آدرس سرور <span>⧉</span></button>
+          <a class="btn secondary" href="#live">مشاهده وضعیت زنده <span>↙</span></a>
+        </div>
+        <div class="connection"><span class="status-dot checking" id="statusDot"></span><span id="serverAddress">vexopvp.tgmc.ir</span><span class="connection-divider"></span><small id="statusText">در حال بررسی سرور...</small></div>
+      </div>
+      <div class="hero-visual">
+        <div class="visual-grid"></div><div class="ring ring-a"></div><div class="ring ring-b"></div>
+        <div class="core"><span class="core-v">V</span><span class="core-name">VEXOPVP</span><span class="core-sub">PRACTICE NETWORK</span></div>
+        <div class="float-card float-top"><i></i><span>JAVA EDITION</span><b>1.21.11</b></div>
+        <div class="float-card float-bottom"><span class="mini-bars">▂ ▄ ▆ ▇</span><span>COMPETITIVE<br><b>PRACTICE</b></span></div>
+      </div>
+    </section>
+
+    <section class="live-section" id="live">
+      <div class="section-top"><div><span class="eyebrow">REAL-TIME NETWORK</span><h2>وضعیت <span class="green">زنده سرور</span></h2></div><div class="live-indicator"><span class="pulse"></span> LIVE MONITOR</div></div>
+      <div class="live-panel">
+        <div class="live-main">
+          <div class="live-status-line"><span class="status-dot checking" id="largeStatusDot"></span><span id="largeStatus">در حال بررسی...</span><span class="live-pill">LIVE</span></div>
+          <div class="server-host">vexopvp.tgmc.ir</div>
+          <div class="server-meta"><span>JAVA EDITION</span><span class="meta-sep"></span><span>VERSION 1.21.11</span></div>
+        </div>
+        <div class="live-stats">
+          <article class="live-stat"><span class="stat-icon">◉</span><small>بازیکنان آنلاین</small><strong id="playerCount">—</strong><span class="stat-note">PLAYERS ONLINE</span></article>
+          <article class="live-stat"><span class="stat-icon">⌁</span><small>وضعیت شبکه</small><strong id="serverState" class="state-text">در حال بررسی</strong><span class="stat-note" id="lastCheck">در انتظار پاسخ سرور</span></article>
+          <article class="live-stat"><span class="stat-icon">◷</span><small>آخرین بررسی</small><strong id="lastUpdated">—</strong><span class="stat-note">AUTO REFRESH: 30 SEC</span></article>
+        </div>
+      </div>
+      <p class="status-footnote">اطلاعات از سرویس بررسی وضعیت Minecraft دریافت می‌شود و هر ۳۰ ثانیه به‌روزرسانی خواهد شد.</p>
+    </section>
+
+    <section class="mode-section" id="modes">
+      <div class="mode-card">
+        <div class="mode-art"><div class="mode-ring"></div><div class="swords">⚔</div><span class="mode-number">01</span></div>
+        <div class="mode-copy"><span class="eyebrow">THE ONLY WAY IS UP</span><h2>PRACTICE <span class="green">MODERN</span></h2><p>تمرین کن، مهارتت رو ارتقا بده و توی میدان نبرد VEXOPVP بدرخش.</p><div class="mode-tags"><span>CRYSTAL PVP</span><span>MACE PVP</span><span>DUELS</span></div></div>
+        <div class="mode-arrow">↗</div>
+      </div>
+    </section>
+
+
+    <section class="voice-section" id="voice">
+      <div class="section-top">
+        <div><span class="eyebrow">VEXO COMMUNITY VOICE</span><h2>اتاق‌های <span class="green">ویس چت</span></h2></div>
+        <div class="voice-soon"><span class="pulse"></span> LIVE VOICE ROOMS</div>
+      </div>
+      <p class="section-description">با اعضای کامیونیتی گپ بزن، تیم تشکیل بده و برای مچ بعدی آماده شو.</p>
+      <div class="voice-grid">
+        <article class="voice-card">
+          <div class="voice-card-top"><span class="voice-icon">◖</span><span class="room-tag">ROOM 01</span></div>
+          <h3>Voice Chat 1</h3><p>اتاق عمومی اول</p>
+          <div class="room-bottom"><span class="room-count">♙ اتاق عمومی</span><button class="voice-join" data-room="Voice Chat 1">ورود به اتاق <span>↗</span></button></div>
+        </article>
+        <article class="voice-card">
+          <div class="voice-card-top"><span class="voice-icon">◖</span><span class="room-tag">ROOM 02</span></div>
+          <h3>Voice Chat 2</h3><p>اتاق عمومی دوم</p>
+          <div class="room-bottom"><span class="room-count">♙ اتاق عمومی</span><button class="voice-join" data-room="Voice Chat 2">ورود به اتاق <span>↗</span></button></div>
+        </article>
+        <article class="voice-card">
+          <div class="voice-card-top"><span class="voice-icon">◖</span><span class="room-tag">ROOM 03</span></div>
+          <h3>Voice Chat 3</h3><p>اتاق عمومی سوم</p>
+          <div class="room-bottom"><span class="room-count">♙ اتاق عمومی</span><button class="voice-join" data-room="Voice Chat 3">ورود به اتاق <span>↗</span></button></div>
+        </article>
+      </div>
+      <div class="voice-note"><span>ⓘ</span><p>با حساب خودکار VEXOPVP وارد شو، پروفایلت را تنظیم کن و با میکروفونت در اتاق‌ها صحبت کن.</p></div>
+    </section>
+
+    <section class="ranks-section" id="ranks">
+      <div class="section-top">
+        <div><span class="eyebrow">UPGRADE YOUR EXPERIENCE</span><h2>فروشگاه <span class="green">رنک‌ها</span></h2></div>
+        <div class="rank-label">VEXOPVP STORE</div>
+      </div>
+      <p class="section-description">رنک موردعلاقه‌ات رو انتخاب کن و سطح دسترسی‌هات رو ارتقا بده.</p>
+      <div class="rank-grid">
+        <article class="rank-card rank-mythic"><div class="rank-symbol">✦</div><span class="rank-tier">RARE TIER</span><h3>MYTHIC</h3><p>رنک میتیک</p><button class="rank-action" data-rank="MYTHIC">مشاهده جزئیات <span>↗</span></button></article>
+        <article class="rank-card rank-legendary"><div class="rank-symbol">♛</div><span class="rank-tier">ELITE TIER</span><h3>LEGENDARY</h3><p>رنک لجندری</p><button class="rank-action" data-rank="LEGENDARY">مشاهده جزئیات <span>↗</span></button></article>
+        <article class="rank-card rank-sponsor"><div class="rank-symbol">◇</div><span class="rank-tier">SUPPORTER TIER</span><h3>SPONSOR</h3><p>رنک اسپانسر</p><button class="rank-action" data-rank="SPONSOR">مشاهده جزئیات <span>↗</span></button></article>
+        <article class="rank-card rank-hero"><div class="rank-symbol">⚡</div><span class="rank-tier">HERO TIER</span><h3>HERO</h3><p>رنک هیرو</p><button class="rank-action" data-rank="HERO">مشاهده جزئیات <span>↗</span></button></article>
+        <article class="rank-card rank-vexo"><div class="rank-symbol">V</div><span class="rank-tier">EXCLUSIVE TIER</span><h3>VEXO</h3><p>رنک اختصاصی وکسو</p><button class="rank-action" data-rank="VEXO">مشاهده جزئیات <span>↗</span></button></article>
+      </div>
+      <p class="rank-footnote">قیمت، امکانات و روش خرید رنک‌ها پس از نهایی‌شدن فروشگاه نمایش داده می‌شود.</p>
+    </section>
+\n    <section class="community" id="community">
+      <span class="eyebrow">YOUR NEXT MATCH STARTS HERE</span>
+      <h2>آماده‌ای وارد <span class="green">میدان</span> بشی؟</h2>
+      <p>آدرس سرور رو کپی کن و به VEXOPVP ملحق شو.</p>
+      <button class="btn primary" id="copyIpBottom">کپی آدرس سرور ⧉</button>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#home"><span class="brand-mark">V</span><span>VEXO<span class="green">PVP</span></span></a><span>© 2026 VEXOPVP NETWORK</span><a href="#home">بازگشت به بالا ↑</a></footer>
+  <div class="toast" id="toast" role="status">آدرس سرور کپی شد!</div>
+  <script src="voice-config.js"></script>
+  <script src="script.js"></script>
+  <script type="module" src="voice.js"></script>
+</body>
+</html>
