@@ -18,7 +18,7 @@ if (!cfg.SUPABASE_URL || !cfg.SUPABASE_PUBLISHABLE_KEY) {
     auth: { persistSession: true, autoRefreshToken: true, storage: window.localStorage }
   });
   let currentUser = null;
-  let currentProfile = { display_name: "Vexo Player", avatar_url: null };
+  let currentProfile = { display_name: "Vexo Player", avatar_url: null, role: "player" };
   let activeRoom = null;
   let activeRoomName = null;
   let micEnabled = false;
@@ -70,25 +70,18 @@ if (!cfg.SUPABASE_URL || !cfg.SUPABASE_PUBLISHABLE_KEY) {
   async function ensureAccount() {
     if (currentUser) return currentUser;
     let { data: { session } } = await supabase.auth.getSession();
-    if (!session) {
-      const { data, error } = await supabase.auth.signInAnonymously();
-      if (error) throw error;
-      session = data.session;
-    }
+    if (!session) throw new Error("برای ورود به ویس، اول با حساب VEXOPVP وارد شو.");
     currentUser = session.user;
     return currentUser;
   }
 
   async function loadProfile() {
     const user = await ensureAccount();
-    const { data, error } = await supabase.from("profiles").select("display_name,avatar_url").eq("id", user.id).maybeSingle();
+    const { data, error } = await supabase.from("profiles").select("display_name,avatar_url,username,role,is_banned").eq("id", user.id).maybeSingle();
     if (error) throw error;
-    if (data) currentProfile = data;
-    else {
-      currentProfile = { display_name: "Vexo Player", avatar_url: null };
-      const { error: insertError } = await supabase.from("profiles").upsert({ id: user.id, ...currentProfile });
-      if (insertError) throw insertError;
-    }
+    if (!data) throw new Error("پروفایل حساب پیدا نشد.");
+    if (data.is_banned) { await supabase.auth.signOut(); throw new Error("این حساب مسدود شده است."); }
+    currentProfile = { display_name: data.username || data.display_name || "Vexo Player", avatar_url: data.avatar_url || null, role: data.role || "player" };
     $("profileNameInput").value = currentProfile.display_name || "Vexo Player";
     $("profileIdLabel").textContent = `ID: ${user.id.slice(0, 8)}…`;
     $("profileAvatarPreview").src = currentProfile.avatar_url || avatarFallback(currentProfile.display_name);
@@ -143,7 +136,9 @@ if (!cfg.SUPABASE_URL || !cfg.SUPABASE_PUBLISHABLE_KEY) {
     list.innerHTML = participants.map(p => {
       const name = escapeHtml(p.name || p.identity || "Player");
       const isLocal = p.identity === activeRoom.localParticipant.identity;
-      return `<div class="voice-person"><span class="person-dot"></span><span>${name}${isLocal ? " (شما)" : ""}</span><small>${p.isSpeaking ? "در حال صحبت" : "متصل"}</small></div>`;
+      const role = p.metadata ? (()=>{try{return JSON.parse(p.metadata).role||"player"}catch{return "player"}})() : "player";
+      const badge = role === "owner" ? " <b class=\"vexo-owner-tag\">OWNER</b>" : role === "dev" ? " <b class=\"vexo-dev-tag\">DEV</b>" : "";
+      return `<div class="voice-person"><span class="person-dot"></span><span>${name}${badge}${isLocal ? " (شما)" : ""}</span><small>${p.isSpeaking ? "در حال صحبت" : "متصل"}</small></div>`;
     }).join("") || "<p>هنوز کسی داخل اتاق نیست.</p>";
   }
   function escapeHtml(value) { return String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
@@ -162,7 +157,7 @@ if (!cfg.SUPABASE_URL || !cfg.SUPABASE_PUBLISHABLE_KEY) {
       const response = await fetch(cfg.VOICE_FUNCTION_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json", "apikey": cfg.SUPABASE_PUBLISHABLE_KEY, "Authorization": `Bearer ${session.access_token}` },
-        body: JSON.stringify({ room: roomName, displayName: currentProfile.display_name })
+        body: JSON.stringify({ room: roomName, displayName: currentProfile.display_name, role: currentProfile.role })
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "ساخت توکن ویس ناموفق بود.");
