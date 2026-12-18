@@ -1,0 +1,9 @@
+استاد مهدیار - بسته آماده سایت VexoPvP Voice
+
+فقط پوشه GITHUB-PAGES-UPLOAD را برای GitHub Pages استفاده کن.
+وارد همین پوشه شو و همه فایل‌های داخلش را در ریشه مخزن vexopvp.github.io آپلود کن.
+فایل‌های هم‌نام را جایگزین کن و Commit changes بزن.
+
+نکته: آدرس LiveKit به‌صورت امن از تابع voice-token در Supabase دریافت می‌شود.
+هیچ API Secret یا رمز محرمانه‌ای داخل این ZIP نیست.
+جزئیات کامل در README-FA.txt داخل پوشه است.
