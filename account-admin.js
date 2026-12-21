@@ -109,10 +109,15 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
       }
     );
 
-    const result = await response.json();
+    let result;
+    try {
+      result = await response.json();
+    } catch {
+      throw Error("پاسخ سرور قابل‌خواندن نیست. وضعیت تابع phone-auth را بررسی کن.");
+    }
 
-    if (!response.ok || !result.success) {
-      throw Error(result.error || "عملیات ناموفق بود.");
+    if (!response.ok || !result?.success) {
+      throw Error(result?.error || `عملیات ناموفق بود (HTTP ${response.status}).`);
     }
 
     return result;
@@ -133,9 +138,29 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
     return data;
   }
 
+  function updateProtectedContent(userProfile) {
+    document.querySelectorAll("[data-auth-required]").forEach(el => {
+      el.hidden = !userProfile || userProfile.is_banned;
+      el.setAttribute("aria-hidden", String(!userProfile || userProfile.is_banned));
+    });
+  }
+
+  window.VEXO_AUTH = {
+    getProfile: profile,
+    async requireUser() {
+      const p = await profile();
+      if (!p || p.is_banned) {
+        open();
+        throw new Error("برای مشاهده این بخش ابتدا وارد حساب شو.");
+      }
+      return p;
+    }
+  };
+
   async function refreshHeader() {
     try {
       const p = await profile();
+      updateProtectedContent(p);
 
       $("vexoAccountBtn").textContent =
         p ? `حساب: ${p.username}` : "ورود / ثبت‌نام";
@@ -176,8 +201,14 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
         throw Error("شماره موبایل معتبر نیست. مثال: 09123456789");
       }
 
-      if (password.length < 10) {
-        throw Error("رمز عبور باید حداقل ۱۰ کاراکتر باشد.");
+      if (
+        password.length < 10 ||
+        !/[a-z]/.test(password) ||
+        !/[A-Z]/.test(password) ||
+        !/[0-9]/.test(password) ||
+        !/[!@#$%^&*()_+\-=\[\]{};':"\\|<>?,./`~]/.test(password)
+      ) {
+        throw Error("رمز باید حداقل ۱۰ کاراکتر و شامل حرف کوچک، حرف بزرگ، عدد و نماد باشد.");
       }
 
       msg("در حال ثبت‌نام...");
