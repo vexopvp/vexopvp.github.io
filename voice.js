@@ -140,6 +140,12 @@ if (!cfg.SUPABASE_URL || !cfg.SUPABASE_PUBLISHABLE_KEY) {
       const badge = role === "owner" ? " <b class=\"vexo-owner-tag\">OWNER</b>" : role === "dev" ? " <b class=\"vexo-dev-tag\">DEV</b>" : "";
       return `<div class="voice-person"><span class="person-dot"></span><span>${name}${badge}${isLocal ? " (شما)" : ""}</span><small>${p.isSpeaking ? "در حال صحبت" : "متصل"}</small></div>`;
     }).join("") || "<p>هنوز کسی داخل اتاق نیست.</p>";
+    document.querySelectorAll(".voice-card").forEach(card => {
+      const roomName = card.querySelector(".voice-join")?.dataset.room;
+      const count = card.querySelector(".room-count");
+      if (count && roomName === activeRoomName) count.textContent = `♙ ${participants.length} نفر آنلاین`;
+      else if (count) count.textContent = "♙ اتاق عمومی";
+    });
   }
   function escapeHtml(value) { return String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 
@@ -196,6 +202,7 @@ if (!cfg.SUPABASE_URL || !cfg.SUPABASE_PUBLISHABLE_KEY) {
   async function leaveVoice() {
     if (activeRoom) await activeRoom.disconnect();
     activeRoom = null; activeRoomName = null; micEnabled = false;
+    document.querySelectorAll(".room-count").forEach(el => el.textContent = "♙ اتاق عمومی");
     $("voiceState").textContent = "از اتاق خارج شدی.";
     $("micToggle").disabled = true;
     renderParticipants();
