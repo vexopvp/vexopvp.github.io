@@ -69,3 +69,33 @@
 .voice-controls{display:flex;gap:10px;flex-wrap:wrap}
 .voice-controls button{flex:1}
 @media(max-width:650px){.profile-open{margin-left:0;padding:8px 10px;font-size:10px}.vexo-modal-card{padding:25px 20px}}
+
+
+/* VEXOPVP visual refresh — neon glass, depth, and motion */
+:root{--glow:0 0 34px #9cff3520}
+body{background:radial-gradient(ellipse at 50% -18%,#1a2a1c 0,transparent 42%),#070b09}
+.topbar{backdrop-filter:blur(18px);background:#070b09b8;border-bottom-color:#9cff351c}
+.brand-mark{box-shadow:0 0 24px #9cff3550}
+.nav-cta,.secondary,.voice-card,.rank-card,.live-panel,.mode-card{backdrop-filter:blur(14px)}
+.hero{min-height:640px}
+.hero-visual:before{content:"";position:absolute;width:270px;height:270px;border-radius:50%;background:#9cff3512;filter:blur(75px);animation:corePulse 4s ease-in-out infinite}
+.core{box-shadow:inset 0 0 35px #9cff351c,0 0 55px #9cff3520;transition:transform .5s}
+.hero-visual:hover .core{transform:translateY(-5px) scale(1.025)}
+.ring-a{box-shadow:0 0 24px #9cff3510}
+.live-panel,.mode-card,.voice-card,.rank-card{border-color:#9cff3528;box-shadow:0 18px 55px #0005}
+.live-panel:hover,.voice-card:hover,.rank-card:hover{border-color:#9cff3566;box-shadow:0 20px 60px #0007,var(--glow)}
+.voice-card{position:relative;overflow:hidden;background:linear-gradient(145deg,#142018,#0a100c 78%)}
+.voice-card:before{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:linear-gradient(transparent,#9cff35,transparent);opacity:.65}
+.voice-icon{filter:drop-shadow(0 0 12px #9cff3580)}
+.voice-join{box-shadow:inset 0 0 18px #9cff3510}
+.voice-live-card{border-color:#7dbd4a;box-shadow:0 25px 100px #000d,0 0 55px #9cff3518}
+.voice-live-state{box-shadow:inset 0 0 25px #9cff3508}
+.voice-person{transition:border-color .2s,background .2s}
+.voice-person:has(small){background:linear-gradient(100deg,#142018,#0c130e)}
+.voice-person:has(small:first-letter){border-color:#344d38}
+.btn.primary{box-shadow:0 0 0 1px #baff6b55,0 10px 34px #9cff3525}
+.btn.primary:hover,.voice-join:hover{box-shadow:0 0 26px #9cff3540}
+footer{border-top-color:#9cff3520}
+@keyframes corePulse{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+@media(max-width:650px){.hero{min-height:unset;padding-top:55px}.hero-visual{height:330px}.ring-a{width:260px;height:260px}.ring-b{width:330px;height:190px}.core{transform:scale(.88)}}
