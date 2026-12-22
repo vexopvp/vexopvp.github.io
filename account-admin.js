@@ -27,6 +27,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
     <button id="vexoAccountBtn">ورود / ثبت‌نام</button>
     <span id="vexoRole" class="role-pill" hidden></span>
     <button id="vexoAdminBtn" hidden>پنل مدیریت</button>
+    <button id="vexoSecurityBtn" hidden>امنیت من</button>
     <button id="vexoLogoutBtn" hidden>خروج</button>
   `;
   document.querySelector(".topbar .nav-cta")?.before(bar);
@@ -60,6 +61,32 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
   `;
   document.body.append(auth);
 
+  const security = document.createElement("div");
+  security.className = "vexo-auth";
+  security.innerHTML = `
+    <div class="vexo-auth-card security-card">
+      <button class="close" id="securityClose">بستن</button>
+      <span class="security-kicker">VEXOPVP ACCOUNT SECURITY</span>
+      <h2>امنیت حساب من</h2>
+      <p id="securityIdentity" class="muted">اطلاعات حساب</p>
+      <div class="security-section">
+        <h3>تغییر رمز عبور</h3>
+        <label for="securityNewPassword">رمز عبور جدید</label>
+        <input id="securityNewPassword" type="password" autocomplete="new-password" minlength="10" placeholder="حداقل ۱۰ کاراکتر">
+        <label for="securityConfirmPassword">تکرار رمز جدید</label>
+        <input id="securityConfirmPassword" type="password" autocomplete="new-password" minlength="10" placeholder="تکرار رمز جدید">
+        <button id="securitySavePassword" class="security-primary">ذخیره رمز جدید</button>
+        <p class="muted">رمز عبور در دیتابیس پروفایل ذخیره نمی‌شود؛ Supabase Auth آن را به‌شکل امن مدیریت می‌کند.</p>
+      </div>
+      <div class="security-section">
+        <h3>وضعیت امنیت</h3>
+        <p class="security-good">● نشست حساب با Supabase Auth مدیریت می‌شود.</p>
+        <p class="muted">پس از تغییر رمز، نشست فعلی به‌روزرسانی می‌شود. از رمز منحصربه‌فرد استفاده کن.</p>
+      </div>
+      <p id="securityMessage" class="muted" aria-live="polite"></p>
+    </div>`;
+  document.body.append(security);
+
   const admin = document.createElement("div");
   admin.className = "vexo-admin";
   admin.innerHTML = `
@@ -84,6 +111,40 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
   $("vexoAccountBtn").onclick = open;
   $("authClose").onclick = close;
   $("adminClose").onclick = () => admin.classList.remove("open");
+  $("vexoSecurityBtn").onclick = async () => {
+    try {
+      const p = await profile();
+      if (!p || p.is_banned) throw Error("ابتدا وارد حساب معتبر شو.");
+      $("securityIdentity").textContent = `${p.username} · ${String(p.role || "player").toUpperCase()}`;
+      $("securityMessage").textContent = "";
+      $("securityNewPassword").value = "";
+      $("securityConfirmPassword").value = "";
+      security.classList.add("open");
+    } catch (e) { msg(e.message || "دریافت اطلاعات حساب ناموفق بود."); }
+  };
+  $("securityClose").onclick = () => security.classList.remove("open");
+  $("securitySavePassword").onclick = async () => {
+    const button = $("securitySavePassword");
+    const next = $("securityNewPassword").value;
+    const confirmNext = $("securityConfirmPassword").value;
+    const out = $("securityMessage");
+    try {
+      button.disabled = true;
+      if (next.length < 10 || !/[a-z]/.test(next) || !/[A-Z]/.test(next) || !/[0-9]/.test(next) || !/[!@#$%^&*()_+\\-=\\[\\]{};':"\\\\|<>?,./`~]/.test(next)) {
+        throw Error("رمز باید حداقل ۱۰ کاراکتر و شامل حروف کوچک و بزرگ، عدد و نماد باشد.");
+      }
+      if (next !== confirmNext) throw Error("تکرار رمز با رمز جدید یکسان نیست.");
+      const { data: { user }, error: userError } = await sb.auth.getUser();
+      if (userError || !user) throw Error("نشست ورود معتبر نیست؛ دوباره وارد شو.");
+      const { error } = await sb.auth.updateUser({ password: next });
+      if (error) throw error;
+      $("securityNewPassword").value = "";
+      $("securityConfirmPassword").value = "";
+      out.textContent = "رمز عبور با موفقیت تغییر کرد.";
+    } catch (e) {
+      out.textContent = e.message || "تغییر رمز انجام نشد.";
+    } finally { button.disabled = false; }
+  };
 
   function normalizePhone(value) {
     let p = String(value || "").replace(/[\s()-]/g, "");
@@ -166,6 +227,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
         p ? `حساب: ${p.username}` : "ورود / ثبت‌نام";
 
       $("vexoLogoutBtn").hidden = !p;
+      $("vexoSecurityBtn").hidden = !p || p.is_banned;
 
       $("vexoRole").hidden =
         !p || !["dev", "owner"].includes(p.role);
@@ -282,6 +344,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
   // LOGOUT
   $("vexoLogoutBtn").onclick = async () => {
     await sb.auth.signOut();
+    security.classList.remove("open");
     await refreshHeader();
     msg("از حساب خارج شدی.");
   };
