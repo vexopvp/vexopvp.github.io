@@ -2,3 +2,20 @@
 .account-panel{display:flex;align-items:center;gap:8px}.account-panel button,.vexo-auth button,.vexo-admin button{cursor:pointer;border:1px solid #33513a;background:#111b13;color:#eaffdf;border-radius:10px;padding:10px 14px;font:inherit}.account-panel .role-pill{color:#9cff35;border:1px solid #456b30;border-radius:99px;padding:5px 10px;font-size:12px}.vexo-auth,.vexo-admin{position:fixed;inset:0;background:#000c;z-index:9999;display:none;align-items:center;justify-content:center;padding:16px;overflow:auto}.vexo-auth.open,.vexo-admin.open{display:flex}.vexo-auth-card,.vexo-admin-card{background:#0b110d;border:1px solid #31502f;border-radius:18px;padding:24px;width:min(560px,100%);max-height:90vh;overflow:auto;color:#f2fff0;box-shadow:0 20px 80px #000}.vexo-auth h2,.vexo-admin h2{color:#9cff35;margin-top:0}.vexo-auth label{display:block;margin:12px 0 5px}.vexo-auth input{width:100%;box-sizing:border-box;background:#101a13;border:1px solid #354d39;border-radius:9px;color:white;padding:12px;font:inherit}.vexo-auth .auth-row,.vexo-admin .admin-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.vexo-auth .muted,.vexo-admin .muted{color:#a6b5a8;font-size:13px}.vexo-auth .close,.vexo-admin .close{float:left}.vexo-admin table{width:100%;border-collapse:collapse;font-size:13px;margin-top:14px}.vexo-admin td,.vexo-admin th{padding:9px;border-bottom:1px solid #26382a;text-align:right;overflow-wrap:anywhere}.vexo-admin .danger{border-color:#763b3b;color:#ffb3b3}.vexo-admin .ok{color:#9cff35}.vexo-admin pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#b9cbb9}
 
 .vexo-dev-tag,.vexo-owner-tag{font-size:10px;font-weight:900;border-radius:5px;padding:2px 5px;margin-inline:4px}.vexo-dev-tag{color:#071008;background:#9cff35}.vexo-owner-tag{color:#fff;background:#7c4dff}
+
+
+/* Neon account security + responsive controls */
+.account-panel{gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.account-panel button{transition:transform .2s,border-color .2s,box-shadow .2s}
+.account-panel button:hover{transform:translateY(-2px);border-color:#9cff35;box-shadow:0 0 18px #9cff3528}
+#vexoSecurityBtn{border-color:#5a7c3d;color:#cfff9e;background:linear-gradient(120deg,#17251a,#0c140e)}
+.security-card{max-width:520px!important}
+.security-kicker{display:block;color:#9cff35;font:800 9px Orbitron,sans-serif;letter-spacing:1.8px;margin-bottom:8px}
+.security-section{border:1px solid #293d2d;background:linear-gradient(145deg,#111d14,#0b110d);border-radius:13px;padding:17px;margin-top:16px}
+.security-section h3{margin:0 0 12px;color:#eaffdf;font-size:15px}
+.security-section label{display:block;margin:11px 0 6px;color:#a8b8aa;font-size:12px}
+.security-section input{width:100%;box-sizing:border-box;background:#070d09;border:1px solid #354d39;border-radius:9px;color:#fff;padding:12px;font:14px 'Vazirmatn';outline:none}
+.security-section input:focus{border-color:#9cff35;box-shadow:0 0 0 3px #9cff3518}
+.security-primary{width:100%;margin-top:13px;background:#9cff35!important;color:#071008!important;font-weight:900!important}
+.security-good{color:#9cff35;font-size:12px}
+@media(max-width:650px){.account-panel{gap:5px}.account-panel button{padding:8px 9px;font-size:10px}.security-card{padding:22px 17px!important}}
