@@ -95,6 +95,9 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
         <button id="adminRefresh">بروزرسانی</button>
       </div>
       <div id="adminUsers"></div>
+      <h3 class="admin-ticket-title">صندوق تیکت بازیکنان</h3>
+      <p class="muted">فقط حساب‌های دارای دسترسی مدیریت می‌توانند تیکت‌ها را ببینند و پاسخ دهند.</p>
+      <div id="adminTickets"><p class="muted">در حال بارگذاری...</p></div>
       <h3>رویدادهای امنیتی</h3>
       <div id="adminLogs"></div>
     </div>
@@ -107,6 +110,10 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
   $("vexoAccountBtn").onclick = open;
   $("vexoSignupQuick").onclick = () => { open(); $("vUsername").focus(); };
+  $("staticLoginCta")?.addEventListener("click", open);
+  $("staticSignupCta")?.addEventListener("click", () => { open(); $("vUsername").focus(); });
+  $("ticketOpenLogin")?.addEventListener("click", open);
+  $("ticketOpenSignup")?.addEventListener("click", () => { open(); $("vUsername").focus(); });
   $("authClose").onclick = close;
   $("adminClose").onclick = () => admin.classList.remove("open");
   $("vexoSecurityBtn").onclick = async () => {
@@ -179,6 +186,9 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
       el.hidden = !userProfile || userProfile.is_banned;
       el.setAttribute("aria-hidden", String(!userProfile || userProfile.is_banned));
     });
+    if ($("ticketLoginPrompt")) $("ticketLoginPrompt").hidden = !!(userProfile && !userProfile.is_banned);
+    if ($("staticLoginCta")) $("staticLoginCta").hidden = !!(userProfile && !userProfile.is_banned);
+    if ($("staticSignupCta")) $("staticSignupCta").hidden = !!(userProfile && !userProfile.is_banned);
   }
 
   window.VEXO_AUTH = {
@@ -257,6 +267,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
         throw Error("حساب پیدا نشد یا مسدود شده است.");
       }
       await refreshHeader();
+      await loadPlayerTickets();
       msg("ورود موفق بود!");
       setTimeout(close, 700);
     } catch (e) {
@@ -269,14 +280,165 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
     await sb.auth.signOut();
     security.classList.remove("open");
     await refreshHeader();
+    $("playerTicketList").innerHTML = '<p class="ticket-empty">برای دیدن تیکت‌ها وارد حساب شو.</p>';
+    $("playerTicketDetail").hidden = true;
     msg("از حساب خارج شدی.");
   };
 
   sb.auth.onAuthStateChange(() => {
-    setTimeout(refreshHeader, 0);
+    setTimeout(async () => { await refreshHeader(); await loadPlayerTickets(); }, 0);
   });
 
   refreshHeader();
+  loadPlayerTickets();
+
+
+  // PLAYER SUPPORT TICKETS — all access is also enforced by Supabase RLS.
+  const ticketStatusLabel = s => ({open:"جدید",in_progress:"در حال بررسی",answered:"پاسخ داده شد",closed:"بسته"})[s] || s;
+  const ticketCategoryLabel = s => ({general:"عمومی",account:"حساب",bug:"باگ",report:"گزارش",payment:"فروشگاه"})[s] || s;
+  const ticketDate = v => new Date(v).toLocaleString("fa-IR",{dateStyle:"short",timeStyle:"short"});
+  let activePlayerTicket = null;
+  let activeAdminTicket = null;
+
+  async function loadPlayerTickets() {
+    const list = $("playerTicketList");
+    if (!list) return;
+    try {
+      const { data:{user} } = await sb.auth.getUser();
+      if (!user) { list.innerHTML = '<p class="ticket-empty">برای مشاهده درخواست‌ها وارد حساب شو.</p>'; return; }
+      const {data,error} = await sb.from("support_tickets")
+        .select("id,subject,category,status,created_at,updated_at")
+        .order("created_at",{ascending:false}).limit(30);
+      if (error) throw error;
+      if (!data?.length) { list.innerHTML = '<p class="ticket-empty">هنوز تیکتی ثبت نکردی. از فرم کناری درخواستت رو بفرست.</p>'; return; }
+      list.innerHTML = data.map(t => `
+        <button type="button" class="ticket-list-item ${activePlayerTicket===t.id?"selected":""}" data-player-ticket="${esc(t.id)}">
+          <span class="ticket-item-top"><b>${esc(t.subject)}</b><i class="ticket-status status-${esc(t.status)}">${ticketStatusLabel(t.status)}</i></span>
+          <small>${ticketCategoryLabel(t.category)} · ${ticketDate(t.created_at)}</small>
+        </button>`).join("");
+    } catch(e) { list.innerHTML = '<p class="ticket-error">'+esc(e.message||"دریافت تیکت‌ها ناموفق بود.")+'</p>'; }
+  }
+
+  async function renderTicketMessages(target, ticket, messages, currentUserId, staffView) {
+    target.innerHTML = `
+      <div class="ticket-detail-head"><div><span class="ticket-kicker">TICKET #${esc(ticket.id.slice(0,8).toUpperCase())}</span><h3>${esc(ticket.subject)}</h3><small>${ticketCategoryLabel(ticket.category)} · ${ticketStatusLabel(ticket.status)}</small></div><span class="ticket-status status-${esc(ticket.status)}">${ticketStatusLabel(ticket.status)}</span></div>
+      <div class="ticket-messages">${messages.map(m => {
+        const mine = m.sender_id === currentUserId;
+        const staff = staffView ? !mine : !mine;
+        return `<article class="ticket-message ${staff?"from-staff":"from-player"}"><div><b>${staff?"پشتیبانی VEXO":(staffView?"بازیکن":"شما")}</b><time>${ticketDate(m.created_at)}</time></div><p>${esc(m.body)}</p></article>`;
+      }).join("")}</div>
+      ${ticket.status==="closed" && !staffView ? '<p class="ticket-closed-note">این تیکت بسته شده است و امکان ارسال پاسخ جدید ندارد.</p>' : `
+      <form class="ticket-reply-form" data-ticket-reply-form="${esc(ticket.id)}">
+        <textarea name="body" rows="3" maxlength="4000" required placeholder="${staffView?"پاسخ تیم پشتیبانی...":"پیام جدید برای پشتیبانی..."}"></textarea>
+        <button class="ticket-submit" type="submit">${staffView?"ارسال پاسخ به بازیکن":"ارسال پاسخ"} ↗</button>
+      </form>`}
+    `;
+  }
+
+  async function openPlayerTicket(ticketId) {
+    try {
+      const {data:{user}} = await sb.auth.getUser();
+      if (!user) throw Error("برای مشاهده تیکت وارد حساب شو.");
+      const [{data:ticket,error:ticketError},{data:messages,error:messageError}] = await Promise.all([
+        sb.from("support_tickets").select("*").eq("id",ticketId).single(),
+        sb.from("ticket_messages").select("id,ticket_id,sender_id,body,created_at").eq("ticket_id",ticketId).order("created_at",{ascending:true})
+      ]);
+      if(ticketError) throw ticketError; if(messageError) throw messageError;
+      if(ticket.user_id!==user.id) throw Error("دسترسی به این تیکت مجاز نیست.");
+      activePlayerTicket=ticketId;
+      const detail=$("playerTicketDetail"); detail.hidden=false;
+      await renderTicketMessages(detail,ticket,messages,user.id,false);
+      await loadPlayerTickets();
+    } catch(e) { $("playerTicketDetail").hidden=false; $("playerTicketDetail").innerHTML='<p class="ticket-error">'+esc(e.message)+'</p>'; }
+  }
+
+  $("ticketCreateForm")?.addEventListener("submit", async e => {
+    e.preventDefault();
+    const out=$("ticketCreateMessage"),button=e.submitter;
+    try {
+      button.disabled=true; out.textContent="در حال ارسال...";
+      const {data:{user}}=await sb.auth.getUser();
+      if(!user) { open(); throw Error("ابتدا وارد حساب شو."); }
+      const subject=$("ticketSubject").value.trim(),body=$("ticketBody").value.trim(),category=$("ticketCategory").value;
+      if(subject.length<4||body.length<5) throw Error("موضوع و توضیحات را کامل وارد کن.");
+      const {data:ticket,error}=await sb.from("support_tickets").insert({user_id:user.id,subject,category}).select("id").single();
+      if(error) throw error;
+      const {error:messageError}=await sb.from("ticket_messages").insert({ticket_id:ticket.id,sender_id:user.id,body});
+      if(messageError) throw messageError;
+      $("ticketCreateForm").reset(); out.textContent="تیکت با موفقیت ثبت شد؛ پاسخ تیم را همین‌جا دریافت می‌کنی.";
+      await loadPlayerTickets(); await openPlayerTicket(ticket.id);
+    } catch(err) { out.textContent=err.message||"ثبت تیکت انجام نشد."; }
+    finally { button.disabled=false; }
+  });
+
+  $("ticketRefresh")?.addEventListener("click",loadPlayerTickets);
+  $("playerTicketList")?.addEventListener("click",e=>{
+    const b=e.target.closest("[data-player-ticket]"); if(b) openPlayerTicket(b.dataset.playerTicket);
+  });
+  $("playerTicketDetail")?.addEventListener("submit",async e=>{
+    const form=e.target.closest("[data-ticket-reply-form]"); if(!form)return; e.preventDefault();
+    const button=form.querySelector("button");
+    try {
+      button.disabled=true;
+      const {data:{user}}=await sb.auth.getUser(); if(!user) throw Error("ابتدا وارد حساب شو.");
+      const body=new FormData(form).get("body").toString().trim(); if(!body) throw Error("پیام خالی است.");
+      const {error}=await sb.from("ticket_messages").insert({ticket_id:form.dataset.ticketReplyForm,sender_id:user.id,body});
+      if(error) throw error;
+      await openPlayerTicket(form.dataset.ticketReplyForm);
+    } catch(err) { alert(err.message||"ارسال پاسخ ناموفق بود."); }
+    finally { button.disabled=false; }
+  });
+
+  async function loadAdminTickets() {
+    const root=$("adminTickets"); if(!root)return;
+    const {data:tickets,error}=await sb.from("support_tickets")
+      .select("id,user_id,subject,category,status,created_at,updated_at")
+      .order("created_at",{ascending:false}).limit(100);
+    if(error) throw error;
+    if(!tickets?.length){root.innerHTML='<p class="ticket-empty">هنوز تیکتی ثبت نشده است.</p>';return;}
+    const ids=[...new Set(tickets.map(t=>t.user_id))];
+    const {data:users,error:userError}=await sb.from("profiles").select("id,username").in("id",ids);
+    if(userError) throw userError;
+    const names=Object.fromEntries((users||[]).map(u=>[u.id,u.username]));
+    root.innerHTML='<div class="admin-ticket-list">'+tickets.map(t=>`
+      <article class="admin-ticket-row"><div><b>${esc(t.subject)}</b><small>${esc(names[t.user_id]||"Player")} · ${ticketCategoryLabel(t.category)} · ${ticketDate(t.created_at)}</small></div><span class="ticket-status status-${esc(t.status)}">${ticketStatusLabel(t.status)}</span><button type="button" data-admin-ticket-open="${esc(t.id)}">مشاهده و پاسخ</button></article>`).join("")+'</div><div id="adminTicketDetail" class="ticket-detail" hidden></div>';
+  }
+
+  async function openAdminTicket(ticketId) {
+    try {
+      const [{data:ticket,error:ticketError},{data:messages,error:messageError}] = await Promise.all([
+        sb.from("support_tickets").select("*").eq("id",ticketId).single(),
+        sb.from("ticket_messages").select("id,ticket_id,sender_id,body,created_at").eq("ticket_id",ticketId).order("created_at",{ascending:true})
+      ]);
+      if(ticketError) throw ticketError; if(messageError) throw messageError;
+      const detail=$("adminTicketDetail"); activeAdminTicket=ticketId; detail.hidden=false;
+      await renderTicketMessages(detail,ticket,messages,ticket.user_id,true);
+      detail.insertAdjacentHTML("beforeend",`
+        <div class="admin-ticket-controls"><label>وضعیت تیکت <select id="adminTicketStatus"><option value="open">جدید</option><option value="in_progress">در حال بررسی</option><option value="answered">پاسخ داده شد</option><option value="closed">بسته</option></select></label><button type="button" id="adminTicketSaveStatus">ذخیره وضعیت</button></div>`);
+      $("adminTicketStatus").value=ticket.status;
+      $("adminTicketSaveStatus").onclick=async()=>{
+        try{const status=$("adminTicketStatus").value;const {error}=await sb.from("support_tickets").update({status,updated_at:new Date().toISOString()}).eq("id",ticketId);if(error)throw error;await loadAdminTickets();await openAdminTicket(ticketId);}
+        catch(err){alert(err.message||"ذخیره وضعیت ناموفق بود.");}
+      };
+    } catch(e) { const d=$("adminTicketDetail");if(d){d.hidden=false;d.innerHTML='<p class="ticket-error">'+esc(e.message)+'</p>';} }
+  }
+
+  $("adminTickets")?.addEventListener("click",e=>{
+    const b=e.target.closest("[data-admin-ticket-open]"); if(b) openAdminTicket(b.dataset.adminTicketOpen);
+  });
+  $("adminTickets")?.addEventListener("submit",async e=>{
+    const form=e.target.closest("[data-ticket-reply-form]"); if(!form)return; e.preventDefault();
+    const button=form.querySelector("button");
+    try{
+      button.disabled=true;const {data:{user}}=await sb.auth.getUser();if(!user)throw Error("نشست مدیریت منقضی شده است.");
+      const body=new FormData(form).get("body").toString().trim();if(!body)throw Error("متن پاسخ خالی است.");
+      const {error}=await sb.from("ticket_messages").insert({ticket_id:form.dataset.ticketReplyForm,sender_id:user.id,body});if(error)throw error;
+      const {error:updateError}=await sb.from("support_tickets").update({status:"answered",updated_at:new Date().toISOString()}).eq("id",form.dataset.ticketReplyForm);if(updateError)throw updateError;
+      await loadAdminTickets();await openAdminTicket(form.dataset.ticketReplyForm);
+    }catch(err){alert(err.message||"ارسال پاسخ ناموفق بود.");}
+    finally{button.disabled=false;}
+  });
+
 
   // ADMIN
   function esc(s) {
@@ -352,6 +514,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
         `${new Date(l.created_at).toLocaleString("fa-IR")} | ${esc(l.event)} | ${esc(JSON.stringify(l.details))}`
       ).join("\n") +
       "</pre>";
+    await loadAdminTickets();
   }
 
   $("vexoAdminBtn").onclick = async () => {
