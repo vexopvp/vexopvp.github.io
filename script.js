@@ -41,14 +41,9 @@ function setStatus(kind, label, detail) {
   $("serverState").style.color = kind === "online" ? "#9cff35" : kind === "offline" ? "#ff6666" : "#ffc04d";
 }
 
-function updateClock() {
-  $("lastUpdated").textContent = new Date().toLocaleTimeString("fa-IR", {hour:"2-digit", minute:"2-digit", second:"2-digit"});
-}
-
 async function updateServerStatus() {
   $("serverAddress").textContent = SERVER_IP;
   $("playerCount").textContent = "…";
-  $("lastCheck").textContent = "در حال دریافت اطلاعات";
   try {
     const response = await fetch(API_URL, {cache:"no-store"});
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -59,19 +54,15 @@ async function updateServerStatus() {
       const max = data.players?.max;
       $("playerCount").textContent = max == null ? String(online) : `${online} / ${max}`;
       setStatus("online", "آنلاین", "سرور در دسترس است");
-      $("lastCheck").textContent = "پاسخ موفق از سرور";
     } else {
       $("playerCount").textContent = "0";
       setStatus("offline", "آفلاین", "سرور در دسترس نیست");
-      $("lastCheck").textContent = "سرور پاسخ آنلاین نداده است";
     }
   } catch (error) {
     $("playerCount").textContent = "—";
     setStatus("checking", "نامشخص", "بررسی وضعیت ناموفق بود");
-    $("lastCheck").textContent = "خطا در اتصال به سرویس وضعیت";
     console.warn("VEXOPVP status check failed:", error);
   }
-  updateClock();
 }
 
 updateServerStatus();
