@@ -79,3 +79,5 @@
 .admin-ticket-row{display:flex;align-items:center;gap:12px;padding:13px;margin:9px 0}
 .admin-ticket-row>div{flex:1;min-width:0}.admin-ticket-row small{display:block;color:#9eb09f;margin-top:6px}
 @media(max-width:600px){.admin-ticket-row{align-items:flex-start;flex-wrap:wrap}.admin-ticket-row>div{flex-basis:100%}.ticket-detail-head{padding:13px}}
+
+.ticket-portal-card{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap}.ticket-portal-link{display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border-radius:12px;background:#9cff35;color:#071008;text-decoration:none;font-weight:900;white-space:nowrap;box-shadow:0 8px 26px #9cff3528;transition:.2s}.ticket-portal-link:hover{transform:translateY(-2px);box-shadow:0 10px 32px #9cff3555}.ticket-portal-link b{font-size:18px}@media(max-width:650px){.ticket-portal-card{align-items:stretch}.ticket-portal-link{justify-content:center;width:100%}}
