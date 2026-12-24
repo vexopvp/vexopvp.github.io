@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d0a"><title>پنل تیم پشتیبانی | VEXOPVP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="support.css?v=2"><link rel="stylesheet" href="staff.css?v=1">
+<script src="voice-config.js?v=20261224c"></script>
+</head>
+<body>
+<header><a class="brand" href="index.html"><span>V</span> VEXO<b>PVP</b></a><nav><a class="back" href="support.html">مرکز کاربران</a><button id="logout" class="subtle">خروج</button></nav></header>
+<main class="staff-main">
+<section class="hero"><span class="eyebrow">PRIVATE STAFF WORKSPACE</span><h1>پنل تیم <em>پشتیبانی</em></h1><p>مدیریت تیکت‌ها، پاسخ‌گویی و پیگیری درخواست‌های بازیکنان</p></section>
+<section id="gate" class="card gate"><h2>دسترسی محدود به اعضای تیم</h2><p id="gateMsg" class="muted">در حال بررسی سطح دسترسی...</p><a class="primary link-button" href="support.html">رفتن به مرکز پشتیبانی</a></section>
+<section id="workspace" hidden>
+<div class="staff-top card"><div><span class="eyebrow">AUTHORIZED STAFF</span><h2 id="staffName">VEXO STAFF</h2><p id="staffRole" class="muted">پنل مدیریت تیکت‌ها</p></div><div class="staff-stats"><div><b id="totalCount">0</b><small>کل تیکت‌ها</small></div><div><b id="openCount">0</b><small>باز / درحال بررسی</small></div></div></div>
+<div class="staff-layout">
+<aside class="card inbox"><div class="section-head"><div><span class="eyebrow">INBOX</span><h2>صندوق تیکت‌ها</h2></div><button id="refresh" class="subtle">↻</button></div>
+<input id="searchTickets" type="search" placeholder="جستجو شماره یا موضوع تیکت...">
+<div class="filters"><button class="filter active" data-filter="all">همه</button><button class="filter" data-filter="open">جدید</button><button class="filter" data-filter="in_progress">درحال بررسی</button><button class="filter" data-filter="answered">پاسخ‌داده‌شده</button><button class="filter" data-filter="closed">بسته</button></div>
+<div id="staffTicketList" class="staff-ticket-list"><p class="muted">در حال دریافت...</p></div><p id="listMsg" class="message" aria-live="polite"></p></aside>
+<section class="card staff-detail-wrap"><div id="emptyDetail" class="empty-detail"><span>✦</span><h2>یک تیکت را انتخاب کن</h2><p class="muted">جزئیات و تاریخچه گفتگو اینجا نمایش داده می‌شود.</p></div><section id="staffDetail" class="staff-detail" hidden></section></section>
+</div>
+</section>
+</main><footer>© 2026 VEXOPVP NETWORK · STAFF ONLY</footer>
+<script type="module" src="staff.js?v=1"></script>
+</body></html>
