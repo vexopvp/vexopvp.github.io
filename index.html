@@ -15,13 +15,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="account-admin.css">
+  <link rel="stylesheet" href="streamers.css">
 </head>
 <body>
   <div class="noise"></div><div class="orb orb-one"></div><div class="orb orb-two"></div>
   <header class="topbar">
     <a class="brand" href="#home" aria-label="VEXOPVP home"><span class="brand-mark"><img src="apple-touch-icon.png" alt="VEXOPVP"></span><span>VEXO<span class="green">PVP</span></span></a>
     <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو">☰</button>
-    <nav id="nav"><a href="#home">خانه</a><a href="#live">وضعیت سرور</a><a href="#modes">گیم‌مود</a><a href="#voice">ویس چت</a><a href="#ranks">رنک‌ها</a><a href="#community">ارتباط</a></nav>
+    <nav id="nav"><a href="#home">خانه</a><a href="#live">وضعیت سرور</a><a href="#modes">گیم‌مود</a><a href="#voice">ویس چت</a><a href="#ranks">رنک‌ها</a><a href="#streamers">استریمرها</a><a href="#community">ارتباط</a></nav>
     <a class="nav-cta" href="#live">LIVE STATUS <span>↗</span></a>
   </header>
 
@@ -55,8 +56,7 @@
         </div>
         <div class="live-stats">
           <article class="live-stat"><span class="stat-icon">◉</span><small>بازیکنان آنلاین</small><strong id="playerCount">—</strong><span class="stat-note">PLAYERS ONLINE</span></article>
-          <article class="live-stat"><span class="stat-icon">⌁</span><small>وضعیت شبکه</small><strong id="serverState" class="state-text">در حال بررسی</strong><span class="stat-note" id="lastCheck">در انتظار پاسخ سرور</span></article>
-          <article class="live-stat"><span class="stat-icon">◷</span><small>آخرین بررسی</small><strong id="lastUpdated">—</strong><span class="stat-note">AUTO REFRESH: 30 SEC</span></article>
+          <article class="live-stat"><span class="stat-icon">⌁</span><small>وضعیت شبکه</small><strong id="serverState" class="state-text">در حال بررسی</strong><span class="stat-note">NETWORK STATUS</span></article>
         </div>
       </div>
       <p class="status-footnote">اطلاعات از سرویس بررسی وضعیت Minecraft دریافت می‌شود و هر ۳۰ ثانیه به‌روزرسانی خواهد شد.</p>
@@ -112,7 +112,17 @@
       </div>
       <p class="rank-footnote">قیمت، امکانات و روش خرید رنک‌ها پس از نهایی‌شدن فروشگاه نمایش داده می‌شود.</p>
     </section>
-\n    <section class="community" id="community">
+\n    <section class="streamers-section" id="streamers">
+      <div class="streamers-panel">
+        <div class="streamers-emblem">▶</div>
+        <span class="eyebrow">VEXOPVP CREATOR PROGRAM</span>
+        <h2>استریمرهای <span class="green">سرور</span></h2>
+        <p>به‌زودی بخش اختصاصی استریمرهای VEXOPVP اضافه می‌شود.</p>
+        <span class="streamers-soon"><i></i> COMING SOON</span>
+      </div>
+    </section>
+
+    <section class="community" id="community">
       <span class="eyebrow">YOUR NEXT MATCH STARTS HERE</span>
       <h2>آماده‌ای وارد <span class="green">میدان</span> بشی؟</h2>
       <p>آدرس سرور رو کپی کن و به VEXOPVP ملحق شو.</p>
