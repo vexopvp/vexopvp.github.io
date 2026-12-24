@@ -87,7 +87,8 @@
       }
     } catch (error) {
       console.error("VEXOPVP auth bridge:", error);
-      show(out, error?.message || "اتصال به سامانه حساب ناموفق بود. دوباره تلاش کن.");
+      const m = String(error?.message || "");
+      show(out, /email not confirmed/i.test(m) ? "حساب ساخته شده، اما ایمیل هنوز تأیید نشده؛ لینک تأیید را از Inbox یا Spam باز کن." : /invalid login credentials/i.test(m) ? "ایمیل یا رمز اشتباه است؛ اگر حساب نداری، ثبت‌نام کن." : /already registered|already exists/i.test(m) ? "این ایمیل قبلاً حساب دارد؛ وارد شو." : (m || "اتصال به سامانه حساب ناموفق بود. دوباره تلاش کن."));
     } finally {
       buttons.forEach(b => b.disabled = false);
     }
