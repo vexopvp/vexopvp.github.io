@@ -220,90 +220,46 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
   // REGISTER
   $("vSignup").onclick = async () => {
     const btn = $("vSignup");
-
     try {
       btn.disabled = true;
-
       const username = $("vUsername").value.trim();
       const password = $("vPassword").value;
-
-      if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
-        throw Error("نام کاربری باید ۳ تا ۲۰ حرف انگلیسی، عدد یا _ باشد.");
-      }
-
-      if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
-        throw Error("شماره موبایل معتبر نیست. مثال: 09123456789");
-      }
-
-      if (
-        password.length < 10 ||
-        !/[a-z]/.test(password) ||
-        !/[A-Z]/.test(password) ||
-        !/[0-9]/.test(password) ||
-        !/[!@#$%^&*()_+\-=\[\]{};':"\\|<>?,./`~]/.test(password)
-      ) {
+      if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) throw Error("نام کاربری باید ۳ تا ۲۰ حرف انگلیسی، عدد یا _ باشد.");
+      if (password.length < 10 || !/[a-z]/.test(password) || !/[A-Z]/.test(password) || !/[0-9]/.test(password) || !/[!@#$%^&*()_+\-=\[\]{};':"\\\\|<>?,./`~]/.test(password)) {
         throw Error("رمز باید حداقل ۱۰ کاراکتر و شامل حرف کوچک، حرف بزرگ، عدد و نماد باشد.");
       }
-
       msg("در حال ثبت‌نام...");
-
       await usernameAuth("register", { username, password });
-
       msg("ثبت‌نام موفق بود! حالا با نام ماینکرفت و رمزت وارد شو.");
-
     } catch (e) {
       msg(e.message || "ثبت‌نام ناموفق بود.");
-    } finally {
-      btn.disabled = false;
-    }
+    } finally { btn.disabled = false; }
   };
 
   // LOGIN
   $("vLogin").onclick = async () => {
     const btn = $("vLogin");
-
     try {
       btn.disabled = true;
-
+      const username = $("vUsername").value.trim();
       const password = $("vPassword").value;
-
-      if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
-        throw Error("شماره موبایل معتبر نیست.");
-      }
-
-      if (!password) {
-        throw Error("رمز عبور را وارد کن.");
-      }
-
-      msg("در حال ورود...");
-
       if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) throw Error("نام کاربری معتبر نیست.");
+      if (!password) throw Error("رمز عبور را وارد کن.");
+      msg("در حال ورود...");
       const result = await usernameAuth("login", { username, password });
-
-      const { error } = await sb.auth.setSession({
-        access_token: result.access_token,
-        refresh_token: result.refresh_token
-      });
-
+      const { error } = await sb.auth.setSession({ access_token: result.access_token, refresh_token: result.refresh_token });
       if (error) throw error;
-
       const p = await profile();
-
       if (!p || p.is_banned) {
         await sb.auth.signOut();
         throw Error("حساب پیدا نشد یا مسدود شده است.");
       }
-
       await refreshHeader();
-
       msg("ورود موفق بود!");
       setTimeout(close, 700);
-
     } catch (e) {
       msg(e.message || "ورود ناموفق بود.");
-    } finally {
-      btn.disabled = false;
-    }
+    } finally { btn.disabled = false; }
   };
 
   // LOGOUT
