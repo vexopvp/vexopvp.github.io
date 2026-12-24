@@ -61,3 +61,21 @@
 @media(max-width:760px){.topbar-actions{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:1fr 1fr;width:100%;margin:0}.topbar-actions button{min-height:42px}.account-panel{grid-row:3!important}.topbar nav{grid-row:4!important}}
 
 .vexo-auth{z-index:100000!important}.vexo-auth.open{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}.vexo-auth:not(.open){display:none!important}body.auth-open{overflow:hidden}.vexo-auth-card input[type=email]{direction:ltr;text-align:left}
+
+
+/* VEXOPVP ticket center: numbered support cards */
+.ticket-number{display:inline-flex;align-items:center;justify-content:center;min-width:42px;padding:3px 9px;margin-inline-end:6px;border:1px solid #8bdc43;border-radius:8px;background:linear-gradient(135deg,#203b1d,#101b12);color:#b7ff78;font:900 12px ui-monospace,monospace;letter-spacing:.5px;box-shadow:0 0 16px #9cff3520}
+.ticket-list-item,.admin-ticket-row{border:1px solid #263d2b!important;border-radius:13px!important;background:linear-gradient(145deg,#111d14,#0a100c)!important;transition:border-color .2s,transform .2s,box-shadow .2s}
+.ticket-list-item:hover,.admin-ticket-row:hover{border-color:#85d744!important;transform:translateY(-1px);box-shadow:0 8px 25px #0005,0 0 18px #9cff3510}
+.ticket-detail-head{border:1px solid #395b32;border-radius:15px;padding:17px;background:radial-gradient(circle at 95% 0%,#284b222b,transparent 55%),#0c150f}
+.ticket-detail-head .ticket-kicker{display:inline-block;color:#b6ff78;font-weight:900;letter-spacing:1px}
+.ticket-messages{display:grid;gap:12px;margin:16px 0}
+.ticket-message{border:1px solid #293d2d;border-radius:13px;padding:13px 15px;background:#0d1710}
+.ticket-message.from-staff{border-color:#608e3c;background:linear-gradient(135deg,#172718,#0c150e)}
+.ticket-message p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9}
+.ticket-reply-form,.admin-ticket-controls{border:1px solid #304934;border-radius:13px;padding:14px;background:#0b130d}
+.ticket-reply-form textarea{width:100%;box-sizing:border-box;resize:vertical;min-height:90px;background:#070d09;color:#f2fff0;border:1px solid #344d39;border-radius:10px;padding:12px;font:inherit}
+.ticket-reply-form textarea:focus{outline:none;border-color:#9cff35;box-shadow:0 0 0 3px #9cff3518}
+.admin-ticket-row{display:flex;align-items:center;gap:12px;padding:13px;margin:9px 0}
+.admin-ticket-row>div{flex:1;min-width:0}.admin-ticket-row small{display:block;color:#9eb09f;margin-top:6px}
+@media(max-width:600px){.admin-ticket-row{align-items:flex-start;flex-wrap:wrap}.admin-ticket-row>div{flex-basis:100%}.ticket-detail-head{padding:13px}}
