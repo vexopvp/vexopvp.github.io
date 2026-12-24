@@ -50,3 +50,12 @@
  .account-panel{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  .account-panel #vexoSignupQuick{grid-column:auto}
 }
+
+/* Premium digital server header actions */
+.topbar-actions{display:flex;align-items:center;gap:8px;margin-inline-start:auto}
+.topbar-actions button{border:1px solid #344d68;border-radius:10px;padding:10px 15px;font:800 12px 'Vazirmatn',sans-serif;cursor:pointer;transition:.2s}
+.topbar-login{background:#121d2b;color:#e8f4ff}
+.topbar-signup{background:linear-gradient(120deg,#8cf5ff,#66b8ff);border-color:#72d7ff!important;color:#06131d;box-shadow:0 8px 26px #45cfff25}
+.topbar-actions button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.ticket-empty,.ticket-hint{color:#8fa4b8;font-size:12px;line-height:2}
+@media(max-width:760px){.topbar-actions{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:1fr 1fr;width:100%;margin:0}.topbar-actions button{min-height:42px}.account-panel{grid-row:3!important}.topbar nav{grid-row:4!important}}
