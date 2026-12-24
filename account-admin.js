@@ -16,16 +16,10 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
     { auth: { persistSession: true, autoRefreshToken: true } }
   );
 
-  const style = document.createElement("link");
-  style.rel = "stylesheet";
-  style.href = "account-admin.css";
-  document.head.append(style);
-
   const bar = document.createElement("div");
   bar.className = "account-panel";
   bar.innerHTML = `
     <button id="vexoAccountBtn">ورود / حساب من</button>
-    <button id="vexoSignupQuick" class="signup-quick">ثبت‌نام</button>
     <span id="vexoRole" class="role-pill" hidden></span>
     <button id="vexoAdminBtn" hidden>پنل مدیریت</button>
     <button id="vexoSecurityBtn" hidden>امنیت من</button>
@@ -109,7 +103,6 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
   const close = () => auth.classList.remove("open");
 
   $("vexoAccountBtn").onclick = open;
-  $("vexoSignupQuick").onclick = () => { open(); $("vUsername").focus(); };
   $("staticLoginCta")?.addEventListener("click", open);
   $("staticSignupCta")?.addEventListener("click", () => { open(); $("vUsername").focus(); });
   $("ticketOpenLogin")?.addEventListener("click", open);
@@ -207,6 +200,9 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
     try {
       const p = await profile();
       updateProtectedContent(p);
+      if ($("staticLoginCta")) $("staticLoginCta").hidden = !!p;
+      if ($("staticSignupCta")) $("staticSignupCta").hidden = !!p;
+      $("vexoAccountBtn").hidden = !p;
 
       $("vexoAccountBtn").textContent =
         p ? `حساب: ${p.username.toUpperCase()}` : "ورود / ثبت‌نام";
