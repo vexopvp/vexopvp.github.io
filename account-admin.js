@@ -200,9 +200,9 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
     try {
       const p = await profile();
       updateProtectedContent(p);
-      bar.hidden = !p;
-      if ($("staticLoginCta")) $("staticLoginCta").hidden = !!p;
-      if ($("staticSignupCta")) $("staticSignupCta").hidden = !!p;
+      bar.hidden = !p || p.is_banned;
+      if ($("staticLoginCta")) $("staticLoginCta").hidden = !!(p && !p.is_banned);
+      if ($("staticSignupCta")) $("staticSignupCta").hidden = false;
       $("vexoAccountBtn").hidden = !p;
 
       $("vexoAccountBtn").textContent =
