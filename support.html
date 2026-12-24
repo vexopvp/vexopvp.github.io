@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090f0b"><title>مرکز پشتیبانی | VEXOPVP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="support.css?v=1">
+<script src="voice-config.js?v=20261224c"></script>
+</head>
+<body>
+<header><a class="brand" href="index.html"><span>V</span> VEXO<b>PVP</b></a><a class="back" href="index.html">بازگشت به سایت ↗</a></header>
+<main>
+<section class="hero"><span class="eyebrow">VEXOPVP NETWORK · PLAYER CARE</span><h1>مرکز <em>پشتیبانی</em></h1><p>تیکت ثبت کن، وضعیتش رو پیگیری کن و مستقیم از تیم VEXO پاسخ بگیر.</p></section>
+<section class="auth card" id="authBox">
+<div><span class="eyebrow">ACCOUNT ACCESS</span><h2>ورود به حساب VEXOPVP</h2><p class="muted">برای ثبت و پیگیری تیکت، با همان ایمیل حساب سایت وارد شو.</p></div>
+<label>ایمیل<input id="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+<label>رمز عبور<input id="password" type="password" autocomplete="current-password" placeholder="رمز حساب"></label>
+<div class="actions"><button id="login" class="primary">ورود</button><button id="signup">ساخت حساب</button></div><p id="authMsg" class="message" aria-live="polite"></p>
+</section>
+<section id="app" hidden>
+<div class="welcome card"><div><span class="eyebrow">SIGNED IN</span><h2 id="welcomeName">حساب شما</h2><p class="muted">از این صفحه می‌تونی تیکت بسازی و جواب پشتیبانی رو دریافت کنی.</p></div><button id="logout" class="subtle">خروج از حساب</button></div>
+<div class="layout">
+<form id="createForm" class="card">
+<span class="eyebrow">NEW SUPPORT REQUEST</span><h2>ثبت تیکت جدید</h2>
+<label>موضوع تیکت<input id="subject" required minlength="4" maxlength="120" placeholder="مثلاً مشکل ورود به سرور"></label>
+<label>دسته‌بندی<select id="category"><option value="general">سوال عمومی</option><option value="account">حساب کاربری</option><option value="bug">گزارش باگ</option><option value="report">گزارش بازیکن</option><option value="payment">فروشگاه و رنک</option></select></label>
+<label>توضیحات<textarea id="body" required minlength="5" maxlength="4000" rows="6" placeholder="مشکلت رو کامل توضیح بده..."></textarea></label>
+<button class="primary full" id="createBtn">ثبت تیکت ↗</button><p class="message" id="createMsg" aria-live="polite"></p>
+</form>
+<section class="card tickets"><div class="section-head"><div><span class="eyebrow">YOUR SUPPORT HISTORY</span><h2>تیکت‌های من</h2></div><button id="refresh" class="subtle">↻ بروزرسانی</button></div><div id="ticketList" class="ticket-list"><p class="muted">در حال دریافت تیکت‌ها...</p></div></section>
+</div>
+<section class="card detail" id="detail" hidden></section>
+<section class="card admin" id="admin" hidden><div class="section-head"><div><span class="eyebrow">STAFF CONSOLE</span><h2>مدیریت تیکت‌ها</h2></div><span class="staff-pill">VEXO STAFF</span></div><div id="adminList"></div><section id="adminDetail" class="detail" hidden></section></section>
+</section>
+</main><footer>© 2026 VEXOPVP NETWORK · SUPPORT CENTER</footer>
+<script type="module" src="support.js?v=1"></script>
+</body></html>
