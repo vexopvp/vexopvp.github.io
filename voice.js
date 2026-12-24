@@ -120,7 +120,7 @@ if (!cfg.SUPABASE_URL || !cfg.SUPABASE_PUBLISHABLE_KEY) {
         const { data } = supabase.storage.from("avatars").getPublicUrl(path);
         avatarUrl = `${data.publicUrl}?v=${Date.now()}`;
       }
-      const { error } = await supabase.from("profiles").upsert({ id: user.id, display_name: displayName, avatar_url: avatarUrl, updated_at: new Date().toISOString() });
+      const { error } = await supabase.from("profiles").update({ display_name: displayName, avatar_url: avatarUrl, updated_at: new Date().toISOString() }).eq("id", user.id);
       if (error) throw error;
       currentProfile = { display_name: displayName, avatar_url: avatarUrl };
       toast("پروفایل ذخیره شد!");
