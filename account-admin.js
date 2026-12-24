@@ -197,7 +197,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
       updateProtectedContent(p);
 
       $("vexoAccountBtn").textContent =
-        p ? `حساب: ${p.username}` : "ورود / ثبت‌نام";
+        p ? `حساب: ${p.username.toUpperCase()}` : "ورود / ثبت‌نام";
 
       $("vexoLogoutBtn").hidden = !p;
       $("vexoSecurityBtn").hidden = !p || p.is_banned;
@@ -225,7 +225,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
       const username = $("vUsername").value.trim();
       const password = $("vPassword").value;
       if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) throw Error("نام کاربری باید ۳ تا ۲۰ حرف انگلیسی، عدد یا _ باشد.");
-      if (password.length < 10 || !/[a-z]/.test(password) || !/[A-Z]/.test(password) || !/[0-9]/.test(password) || !/[!@#$%^&*()_+\-=\[\]{};':"\\\\|<>?,./`~]/.test(password)) {
+      if (password.length < 10 || !/[a-z]/.test(password) || !/[A-Z]/.test(password) || !/[0-9]/.test(password) || !/[^A-Za-z0-9]/.test(password)) {
         throw Error("رمز باید حداقل ۱۰ کاراکتر و شامل حرف کوچک، حرف بزرگ، عدد و نماد باشد.");
       }
       msg("در حال ثبت‌نام...");
