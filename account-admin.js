@@ -217,7 +217,10 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
       if(error) throw error;
       if(data.session) { const p=await profile(); if(!p) throw Error("پروفایل هنوز آماده نیست؛ دوباره وارد شو."); await refreshHeader(); await loadPlayerTickets(); msg("حساب با موفقیت ساخته شد."); setTimeout(close,900); }
       else msg("ایمیل تأیید برایت ارسال شد. صندوق ورودی یا Spam را بررسی کن و لینک تأیید را بزن؛ بعد با همین ایمیل وارد شو.");
-    } catch(e) { msg(e.message || "ثبت‌نام ناموفق بود."); }
+    } catch(e) {
+      const m = String(e?.message || "");
+      msg(/already registered|already exists/i.test(m) ? "این ایمیل قبلاً حساب دارد؛ از دکمه ورود استفاده کن." : /email not confirmed/i.test(m) ? "ایمیل هنوز تأیید نشده؛ لینک تأیید را از Inbox یا Spam باز کن." : (m || "ثبت‌نام ناموفق بود."));
+    }
     finally { btn.disabled=false; }
   };
   // EMAIL LOGIN
@@ -232,7 +235,10 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
       if(error) throw error;
       const p=await profile(); if(!p||p.is_banned){await sb.auth.signOut();throw Error("حساب پیدا نشد یا مسدود شده است.");}
       await refreshHeader(); await loadPlayerTickets(); msg("ورود موفق بود!"); setTimeout(close,700);
-    } catch(e) { msg(e.message || "ورود ناموفق بود."); }
+    } catch(e) {
+      const m = String(e?.message || "");
+      msg(/email not confirmed/i.test(m) ? "حساب ساخته شده، اما ایمیل هنوز تأیید نشده؛ لینک تأیید را باز کن." : /invalid login credentials/i.test(m) ? "ایمیل یا رمز اشتباه است؛ اگر هنوز حساب نساختی، ثبت‌نام کن." : (m || "ورود ناموفق بود."));
+    }
     finally { btn.disabled=false; }
   };
   // LOGOUT
