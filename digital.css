@@ -163,3 +163,5 @@ footer{border-color:#65e5ff22;color:#8fa5bd}
  footer{padding:25px 18px;display:flex;flex-direction:column;gap:15px;text-align:center}
 }
 @media(max-width:390px){.network-grid{grid-template-columns:1fr}.network-card{min-height:160px}.ticket-mark{flex-basis:48px;height:48px}}
+
+.account-panel[hidden]{display:none!important}
