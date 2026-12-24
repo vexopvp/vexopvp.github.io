@@ -200,6 +200,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
     try {
       const p = await profile();
       updateProtectedContent(p);
+      bar.hidden = !p;
       if ($("staticLoginCta")) $("staticLoginCta").hidden = !!p;
       if ($("staticSignupCta")) $("staticSignupCta").hidden = !!p;
       $("vexoAccountBtn").hidden = !p;
