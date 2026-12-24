@@ -33,16 +33,11 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
     <div class="vexo-auth-card">
       <button class="close" id="authClose">بستن</button>
       <h2>حساب VEXOPVP</h2>
-      <p class="muted">با نام کاربری ماینکرفت و رمز عبور وارد شو یا حساب جدید بساز.</p>
-
-      <label>نام کاربری ماینکرفت</label>
-      <input id="vUsername" maxlength="20"
-        autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="MinecraftUsername">
-
-      <label>رمز عبور</label>
-      <input id="vPassword" type="password"
-        autocomplete="current-password" placeholder="رمز عبور">
-
+      <p class="muted">با ایمیل خودت حساب بساز یا وارد حساب VEXOPVP شو. شماره تلفن و نام کاربری لازم نیست.</p>
+      <label for="vEmail">آدرس ایمیل</label>
+      <input id="vEmail" type="email" maxlength="254" autocomplete="email" autocapitalize="none" spellcheck="false" required placeholder="you@example.com">
+      <label for="vPassword">رمز عبور</label>
+      <input id="vPassword" type="password" autocomplete="current-password" minlength="10" required placeholder="رمز عبور (حداقل ۱۰ کاراکتر)">
       <div class="auth-row">
         <button id="vSignup">ثبت‌نام</button>
         <button id="vLogin">ورود</button>
@@ -99,15 +94,14 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
   document.body.append(admin);
 
   const msg = t => $("vAuthMsg").textContent = t;
-  const open = () => auth.classList.add("open");
-  const close = () => auth.classList.remove("open");
+  const open = () => { auth.classList.add("open"); document.body.classList.add("auth-open"); setTimeout(() => $("vEmail")?.focus(), 80); };
+  const close = () => { auth.classList.remove("open"); document.body.classList.remove("auth-open"); };
 
   $("vexoAccountBtn").onclick = open;
-  $("staticLoginCta")?.addEventListener("click", open);
-  $("staticSignupCta")?.addEventListener("click", () => { open(); $("vUsername").focus(); });
-  $("ticketOpenLogin")?.addEventListener("click", open);
-  $("ticketOpenSignup")?.addEventListener("click", () => { open(); $("vUsername").focus(); });
+  document.addEventListener("click", e => { if(e.target.closest("#staticLoginCta,#staticSignupCta,#vexoAccountBtn,#ticketOpenLogin,#ticketOpenSignup")) { e.preventDefault(); open(); } });
   $("authClose").onclick = close;
+  auth.addEventListener("click", e => { if(e.target === auth) close(); });
+  document.addEventListener("keydown", e => { if(e.key === "Escape") close(); });
   $("adminClose").onclick = () => admin.classList.remove("open");
   $("vexoSecurityBtn").onclick = async () => {
     try {
@@ -143,21 +137,6 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
       out.textContent = e.message || "تغییر رمز انجام نشد.";
     } finally { button.disabled = false; }
   };
-
-  async function usernameAuth(action, data) {
-    const response = await fetch(cfg.SUPABASE_URL + "/functions/v1/phone-auth", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "apikey": cfg.SUPABASE_PUBLISHABLE_KEY,
-        "Authorization": "Bearer " + cfg.SUPABASE_PUBLISHABLE_KEY
-      },
-      body: JSON.stringify({ action, ...data })
-    });
-    const result = await response.json().catch(() => ({}));
-    if (!response.ok || !result?.success) throw Error(result?.error || "ورود یا ثبت‌نام ناموفق بود.");
-    return result;
-  }
 
   async function profile() {
     const { data: { user }, error: userError } = await sb.auth.getUser();
@@ -226,52 +205,36 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
     }
   }
 
-  // REGISTER
+  // EMAIL SIGNUP
   $("vSignup").onclick = async () => {
-    const btn = $("vSignup");
+    const btn=$("vSignup"), email=$("vEmail").value.trim().toLowerCase(), password=$("vPassword").value;
     try {
-      btn.disabled = true;
-      const username = $("vUsername").value.trim();
-      const password = $("vPassword").value;
-      if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) throw Error("نام کاربری باید ۳ تا ۲۰ حرف انگلیسی، عدد یا _ باشد.");
-      if (password.length < 10 || !/[a-z]/.test(password) || !/[A-Z]/.test(password) || !/[0-9]/.test(password) || !/[^A-Za-z0-9]/.test(password)) {
-        throw Error("رمز باید حداقل ۱۰ کاراکتر و شامل حرف کوچک، حرف بزرگ، عدد و نماد باشد.");
-      }
-      msg("در حال ثبت‌نام...");
-      await usernameAuth("register", { username, password });
-      msg("ثبت‌نام موفق بود! حالا با نام ماینکرفت و رمزت وارد شو.");
-    } catch (e) {
-      msg(e.message || "ثبت‌نام ناموفق بود.");
-    } finally { btn.disabled = false; }
+      btn.disabled=true;
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw Error("یک آدرس ایمیل معتبر وارد کن.");
+      if(password.length<10 || !/[a-z]/.test(password) || !/[A-Z]/.test(password) || !/[0-9]/.test(password) || !/[^A-Za-z0-9]/.test(password)) throw Error("رمز باید حداقل ۱۰ کاراکتر و شامل حروف کوچک و بزرگ، عدد و نماد باشد.");
+      msg("در حال ساخت حساب با ایمیل...");
+      const {data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin + "/"}});
+      if(error) throw error;
+      if(data.session) { const p=await profile(); if(!p) throw Error("پروفایل هنوز آماده نیست؛ دوباره وارد شو."); await refreshHeader(); await loadPlayerTickets(); msg("حساب با موفقیت ساخته شد."); setTimeout(close,900); }
+      else msg("ایمیل تأیید برایت ارسال شد. صندوق ورودی یا Spam را بررسی کن و لینک تأیید را بزن؛ بعد با همین ایمیل وارد شو.");
+    } catch(e) { msg(e.message || "ثبت‌نام ناموفق بود."); }
+    finally { btn.disabled=false; }
   };
-
-  // LOGIN
+  // EMAIL LOGIN
   $("vLogin").onclick = async () => {
-    const btn = $("vLogin");
+    const btn=$("vLogin"),email=$("vEmail").value.trim().toLowerCase(),password=$("vPassword").value;
     try {
-      btn.disabled = true;
-      const username = $("vUsername").value.trim();
-      const password = $("vPassword").value;
-      if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) throw Error("نام کاربری معتبر نیست.");
-      if (!password) throw Error("رمز عبور را وارد کن.");
+      btn.disabled=true;
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw Error("ایمیل معتبر را وارد کن.");
+      if(!password) throw Error("رمز عبور را وارد کن.");
       msg("در حال ورود...");
-      const result = await usernameAuth("login", { username, password });
-      const { error } = await sb.auth.setSession({ access_token: result.access_token, refresh_token: result.refresh_token });
-      if (error) throw error;
-      const p = await profile();
-      if (!p || p.is_banned) {
-        await sb.auth.signOut();
-        throw Error("حساب پیدا نشد یا مسدود شده است.");
-      }
-      await refreshHeader();
-      await loadPlayerTickets();
-      msg("ورود موفق بود!");
-      setTimeout(close, 700);
-    } catch (e) {
-      msg(e.message || "ورود ناموفق بود.");
-    } finally { btn.disabled = false; }
+      const {data,error}=await sb.auth.signInWithPassword({email,password});
+      if(error) throw error;
+      const p=await profile(); if(!p||p.is_banned){await sb.auth.signOut();throw Error("حساب پیدا نشد یا مسدود شده است.");}
+      await refreshHeader(); await loadPlayerTickets(); msg("ورود موفق بود!"); setTimeout(close,700);
+    } catch(e) { msg(e.message || "ورود ناموفق بود."); }
+    finally { btn.disabled=false; }
   };
-
   // LOGOUT
   $("vexoLogoutBtn").onclick = async () => {
     await sb.auth.signOut();
