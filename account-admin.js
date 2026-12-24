@@ -38,19 +38,15 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
     <div class="vexo-auth-card">
       <button class="close" id="authClose">بستن</button>
       <h2>حساب VEXOPVP</h2>
-      <p class="muted">ثبت‌نام و ورود با شماره موبایل و رمز عبور؛ بدون پیامک.</p>
+      <p class="muted">با نام کاربری ماینکرفت و رمز عبور وارد شو یا حساب جدید بساز.</p>
 
-      <label>نام کاربری (فقط ثبت‌نام)</label>
+      <label>نام کاربری ماینکرفت</label>
       <input id="vUsername" maxlength="20"
-        autocomplete="username" placeholder="MahdiarPvP">
-
-      <label>شماره موبایل</label>
-      <input id="vPhone" type="tel"
-        autocomplete="tel" placeholder="09123456789">
+        autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="MinecraftUsername">
 
       <label>رمز عبور</label>
       <input id="vPassword" type="password"
-        autocomplete="current-password" placeholder="حداقل ۱۰ کاراکتر">
+        autocomplete="current-password" placeholder="رمز عبور">
 
       <div class="auth-row">
         <button id="vSignup">ثبت‌نام</button>
@@ -146,41 +142,18 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
     } finally { button.disabled = false; }
   };
 
-  function normalizePhone(value) {
-    let p = String(value || "").replace(/[\s()-]/g, "");
-
-    if (/^09\d{9}$/.test(p)) {
-      p = "+98" + p.slice(1);
-    }
-
-    return p;
-  }
-
-  async function phoneAuth(action, data) {
-    const response = await fetch(
-      cfg.SUPABASE_URL + "/functions/v1/phone-auth",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "apikey": cfg.SUPABASE_PUBLISHABLE_KEY,
-          "Authorization": "Bearer " + cfg.SUPABASE_PUBLISHABLE_KEY
-        },
-        body: JSON.stringify({ action, ...data })
-      }
-    );
-
-    let result;
-    try {
-      result = await response.json();
-    } catch {
-      throw Error("پاسخ سرور قابل‌خواندن نیست. وضعیت تابع phone-auth را بررسی کن.");
-    }
-
-    if (!response.ok || !result?.success) {
-      throw Error(result?.error || `عملیات ناموفق بود (HTTP ${response.status}).`);
-    }
-
+  async function usernameAuth(action, data) {
+    const response = await fetch(cfg.SUPABASE_URL + "/functions/v1/phone-auth", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": cfg.SUPABASE_PUBLISHABLE_KEY,
+        "Authorization": "Bearer " + cfg.SUPABASE_PUBLISHABLE_KEY
+      },
+      body: JSON.stringify({ action, ...data })
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !result?.success) throw Error(result?.error || "ورود یا ثبت‌نام ناموفق بود.");
     return result;
   }
 
@@ -191,7 +164,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
     const { data, error } = await sb
       .from("profiles")
-      .select("id,username,phone,role,is_banned")
+      .select("id,username,role,is_banned")
       .eq("id", user.id)
       .maybeSingle();
 
@@ -252,7 +225,6 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
       btn.disabled = true;
 
       const username = $("vUsername").value.trim();
-      const phone = normalizePhone($("vPhone").value);
       const password = $("vPassword").value;
 
       if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
@@ -275,13 +247,9 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
       msg("در حال ثبت‌نام...");
 
-      await phoneAuth("register", {
-        username,
-        phone,
-        password
-      });
+      await usernameAuth("register", { username, password });
 
-      msg("ثبت‌نام موفق بود! حالا با شماره و رمزت وارد شو.");
+      msg("ثبت‌نام موفق بود! حالا با نام ماینکرفت و رمزت وارد شو.");
 
     } catch (e) {
       msg(e.message || "ثبت‌نام ناموفق بود.");
@@ -297,7 +265,6 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
     try {
       btn.disabled = true;
 
-      const phone = normalizePhone($("vPhone").value);
       const password = $("vPassword").value;
 
       if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
@@ -310,10 +277,8 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
       msg("در حال ورود...");
 
-      const result = await phoneAuth("login", {
-        phone,
-        password
-      });
+      if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) throw Error("نام کاربری معتبر نیست.");
+      const result = await usernameAuth("login", { username, password });
 
       const { error } = await sb.auth.setSession({
         access_token: result.access_token,
@@ -401,12 +366,11 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
       `${j.users.length} حساب | نمایش حداکثر ۵۰۰ کاربر`;
 
     $("adminUsers").innerHTML =
-      '<table><thead><tr><th>نام</th><th>شماره</th><th>نقش</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody>' +
+      '<table><thead><tr><th>نام ماینکرفت</th><th>نقش</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody>' +
       j.users.map(u => `
         <tr>
           <td>${esc(u.username)}</td>
-          <td>${esc(u.phone || "—")}</td>
-          <td>${esc(u.role)}</td>
+          <td>${esc(u.role === "owner" ? "OWNER" : u.role === "dev" ? "DEV" : "PLAYER")}</td>
           <td>${u.is_banned ? "مسدود" : "فعال"}</td>
           <td>
             ${
