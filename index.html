@@ -142,28 +142,9 @@
 
     <section class="tickets-section" id="tickets">
       <div class="section-top"><div><span class="eyebrow">VEXOPVP PLAYER SUPPORT</span><h2>مرکز <span class="green">پشتیبانی</span></h2></div><span class="support-live"><i></i> SUPPORT CENTER</span></div>
-      <div class="ticket-shell">
-        <div class="ticket-intro"><div class="ticket-mark">✉</div><div><h3>درخواستت رو مستقیم به تیم VEXO برسون</h3><p>مشکل حساب، گزارش باگ یا سوالت رو ثبت کن و پاسخ تیم پشتیبانی رو داخل حساب خودت ببین.</p></div></div>
-        <div id="ticketLoginPrompt" class="ticket-login-prompt">
-          <span>برای ثبت و پیگیری تیکت، ابتدا وارد حساب کاربری شو.</span>
-          <button id="ticketOpenLogin" type="button">ورود به حساب <b>↗</b></button>
-          <button id="ticketOpenSignup" type="button">ساخت حساب</button>
-        </div>
-        <div id="ticketApp" data-auth-required hidden>
-          <div class="ticket-layout">
-            <form id="ticketCreateForm" class="ticket-create">
-              <span class="ticket-kicker">NEW REQUEST</span><h3>ثبت تیکت جدید</h3>
-              <label for="ticketSubject">موضوع</label><input id="ticketSubject" maxlength="120" minlength="4" required placeholder="مثلاً مشکل ورود به سرور">
-              <label for="ticketCategory">دسته‌بندی</label>
-              <select id="ticketCategory"><option value="general">سوال عمومی</option><option value="account">حساب کاربری</option><option value="bug">گزارش باگ</option><option value="report">گزارش بازیکن</option><option value="payment">فروشگاه و رنک</option></select>
-              <label for="ticketBody">توضیحات</label><textarea id="ticketBody" rows="5" maxlength="4000" required placeholder="مشکلت رو کامل توضیح بده..."></textarea>
-              <button class="ticket-submit" type="submit">ارسال درخواست <b>↗</b></button>
-              <p id="ticketCreateMessage" class="ticket-hint" aria-live="polite"></p>
-            </form>
-            <div class="ticket-history"><div class="ticket-history-head"><div><span class="ticket-kicker">YOUR REQUESTS</span><h3>تیکت‌های من</h3></div><button id="ticketRefresh" type="button">↻ بروزرسانی</button></div><div id="playerTicketList" class="ticket-list"><p class="ticket-empty">هنوز تیکتی ثبت نکردی.</p></div></div>
-          </div>
-          <div id="playerTicketDetail" class="ticket-detail" hidden></div>
-        </div>
+      <div class="ticket-shell ticket-portal-card">
+        <div class="ticket-intro"><div class="ticket-mark">✉</div><div><h3>پشتیبانی اختصاصی VEXOPVP</h3><p>برای ثبت درخواست، دیدن شماره تیکت، پیگیری پاسخ‌ها و ارتباط با تیم پشتیبانی وارد مرکز اختصاصی شو.</p></div></div>
+        <a class="ticket-portal-link" href="support.html">ورود به مرکز تیکت‌ها <b>↗</b></a>
       </div>
     </section>
 
@@ -177,10 +158,10 @@
 
   <footer><a class="brand" href="#home"><span class="brand-mark">V</span><span>VEXO<span class="green">PVP</span></span></a><span>© 2026 VEXOPVP NETWORK</span><a href="#home">بازگشت به بالا ↑</a></footer>
   <div class="toast" id="toast" role="status">آدرس سرور کپی شد!</div>
-  <script src="voice-config.js?v=20261224c"></script>
-  <script src="script.js?v=20261224c"></script>
-  <script src="auth-bridge.js?v=20261224c"></script>
-  <script type="module" src="account-admin.js?v=20261224c"></script>
-  <script type="module" src="voice.js?v=20261224c"></script>
+  <script src="voice-config.js?v=20261224d"></script>
+  <script src="script.js?v=20261224d"></script>
+  <script src="auth-bridge.js?v=20261224d"></script>
+  <script type="module" src="account-admin.js?v=20261224d"></script>
+  <script type="module" src="voice.js?v=20261224d"></script>
 </body>
 </html>
