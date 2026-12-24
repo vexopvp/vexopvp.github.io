@@ -153,55 +153,49 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
     return data;
   }
 
-  function updateProtectedContent(userProfile) {
+  async function updateProtectedContent(userProfile, authUser) {
+    const signedIn = !!authUser;
+    const allowed = signedIn && !userProfile?.is_banned;
     document.querySelectorAll("[data-auth-required]").forEach(el => {
-      el.hidden = !userProfile || userProfile.is_banned;
-      el.setAttribute("aria-hidden", String(!userProfile || userProfile.is_banned));
+      el.hidden = !allowed;
+      el.setAttribute("aria-hidden", String(!allowed));
     });
-    if ($("ticketLoginPrompt")) $("ticketLoginPrompt").hidden = !!(userProfile && !userProfile.is_banned);
-    if ($("staticLoginCta")) $("staticLoginCta").hidden = !!(userProfile && !userProfile.is_banned);
-    if ($("staticSignupCta")) $("staticSignupCta").hidden = !!(userProfile && !userProfile.is_banned);
+    if ($("ticketLoginPrompt")) $("ticketLoginPrompt").hidden = allowed;
+    if ($("staticLoginCta")) $("staticLoginCta").hidden = signedIn;
+    if ($("staticSignupCta")) $("staticSignupCta").hidden = signedIn;
   }
 
   window.VEXO_AUTH = {
     getProfile: profile,
     async requireUser() {
-      const p = await profile();
-      if (!p || p.is_banned) {
+      const {data:{user},error} = await sb.auth.getUser();
+      if (error || !user) {
         open();
         throw new Error("برای مشاهده این بخش ابتدا وارد حساب شو.");
       }
-      return p;
+      let p = null;
+      try { p = await profile(); } catch (e) { console.warn("Profile lookup skipped for authenticated ticket access:", e); }
+      if (p?.is_banned) throw new Error("این حساب مسدود شده است.");
+      return p || {id:user.id,username:user.email?.split("@")[0] || "Player",role:"player"};
     }
   };
 
   async function refreshHeader() {
     try {
-      const p = await profile();
-      updateProtectedContent(p);
-      bar.hidden = !p || p.is_banned;
-      if ($("staticLoginCta")) $("staticLoginCta").hidden = !!(p && !p.is_banned);
-      if ($("staticSignupCta")) $("staticSignupCta").hidden = false;
-      $("vexoAccountBtn").hidden = !p;
-
-      $("vexoAccountBtn").textContent =
-        p ? `حساب: ${p.username.toUpperCase()}` : "ورود / ثبت‌نام";
-
-      $("vexoLogoutBtn").hidden = !p;
-      $("vexoSecurityBtn").hidden = !p || p.is_banned;
-
-      $("vexoRole").hidden =
-        !p || !["dev", "owner"].includes(p.role);
-
-      $("vexoRole").textContent =
-        p?.role === "owner" ? "OWNER" :
-        p?.role === "dev" ? "DEV" : "";
-
-      $("vexoAdminBtn").hidden =
-        !p || !["dev", "owner"].includes(p.role) || p.is_banned;
-
+      const {data:{user},error:userError} = await sb.auth.getUser();
+      const p = user ? await profile().catch(e => { console.warn("Profile lookup:",e); return null; }) : null;
+      const banned = !!p?.is_banned;
+      await updateProtectedContent(p,user && !banned ? user : null);
+      bar.hidden = !user || banned;
+      $("vexoAccountBtn").hidden = !user || banned;
+      $("vexoAccountBtn").textContent = user ? `حساب: ${(p?.username || user.email?.split("@")[0] || "PLAYER").toUpperCase()}` : "ورود / ثبت‌نام";
+      $("vexoLogoutBtn").hidden = !user;
+      $("vexoSecurityBtn").hidden = !user || banned;
+      $("vexoRole").hidden = !p || !["dev","owner"].includes(p.role);
+      $("vexoRole").textContent = p?.role === "owner" ? "OWNER" : p?.role === "dev" ? "DEV" : "";
+      $("vexoAdminBtn").hidden = !p || !["dev","owner"].includes(p.role) || banned;
     } catch (e) {
-      console.error("Profile error:", e);
+      console.error("Auth/header refresh error:", e);
     }
   }
 
@@ -273,13 +267,13 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
       const { data:{user} } = await sb.auth.getUser();
       if (!user) { list.innerHTML = '<p class="ticket-empty">برای مشاهده درخواست‌ها وارد حساب شو.</p>'; return; }
       const {data,error} = await sb.from("support_tickets")
-        .select("id,subject,category,status,created_at,updated_at")
+        .select("id,ticket_number,subject,category,status,created_at,updated_at")
         .order("created_at",{ascending:false}).limit(30);
       if (error) throw error;
       if (!data?.length) { list.innerHTML = '<p class="ticket-empty">هنوز تیکتی ثبت نکردی. از فرم کناری درخواستت رو بفرست.</p>'; return; }
       list.innerHTML = data.map(t => `
         <button type="button" class="ticket-list-item ${activePlayerTicket===t.id?"selected":""}" data-player-ticket="${esc(t.id)}">
-          <span class="ticket-item-top"><b>${esc(t.subject)}</b><i class="ticket-status status-${esc(t.status)}">${ticketStatusLabel(t.status)}</i></span>
+          <span class="ticket-item-top"><b><span class="ticket-number">#${esc(t.ticket_number)}</span> ${esc(t.subject)}</b><i class="ticket-status status-${esc(t.status)}">${ticketStatusLabel(t.status)}</i></span>
           <small>${ticketCategoryLabel(t.category)} · ${ticketDate(t.created_at)}</small>
         </button>`).join("");
     } catch(e) { list.innerHTML = '<p class="ticket-error">'+esc(e.message||"دریافت تیکت‌ها ناموفق بود.")+'</p>'; }
@@ -287,7 +281,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
   async function renderTicketMessages(target, ticket, messages, currentUserId, staffView) {
     target.innerHTML = `
-      <div class="ticket-detail-head"><div><span class="ticket-kicker">TICKET #${esc(ticket.id.slice(0,8).toUpperCase())}</span><h3>${esc(ticket.subject)}</h3><small>${ticketCategoryLabel(ticket.category)} · ${ticketStatusLabel(ticket.status)}</small></div><span class="ticket-status status-${esc(ticket.status)}">${ticketStatusLabel(ticket.status)}</span></div>
+      <div class="ticket-detail-head"><div><span class="ticket-kicker">TICKET #${esc(ticket.ticket_number)}</span><h3>${esc(ticket.subject)}</h3><small>${ticketCategoryLabel(ticket.category)} · ${ticketStatusLabel(ticket.status)}</small></div><span class="ticket-status status-${esc(ticket.status)}">${ticketStatusLabel(ticket.status)}</span></div>
       <div class="ticket-messages">${messages.map(m => {
         const mine = m.sender_id === currentUserId;
         const staff = staffView ? !mine : !mine;
@@ -358,7 +352,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
   async function loadAdminTickets() {
     const root=$("adminTickets"); if(!root)return;
     const {data:tickets,error}=await sb.from("support_tickets")
-      .select("id,user_id,subject,category,status,created_at,updated_at")
+      .select("id,ticket_number,user_id,subject,category,status,created_at,updated_at")
       .order("created_at",{ascending:false}).limit(100);
     if(error) throw error;
     if(!tickets?.length){root.innerHTML='<p class="ticket-empty">هنوز تیکتی ثبت نشده است.</p>';return;}
@@ -367,7 +361,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
     if(userError) throw userError;
     const names=Object.fromEntries((users||[]).map(u=>[u.id,u.username]));
     root.innerHTML='<div class="admin-ticket-list">'+tickets.map(t=>`
-      <article class="admin-ticket-row"><div><b>${esc(t.subject)}</b><small>${esc(names[t.user_id]||"Player")} · ${ticketCategoryLabel(t.category)} · ${ticketDate(t.created_at)}</small></div><span class="ticket-status status-${esc(t.status)}">${ticketStatusLabel(t.status)}</span><button type="button" data-admin-ticket-open="${esc(t.id)}">مشاهده و پاسخ</button></article>`).join("")+'</div><div id="adminTicketDetail" class="ticket-detail" hidden></div>';
+      <article class="admin-ticket-row"><div><b><span class="ticket-number">#${esc(t.ticket_number)}</span> ${esc(t.subject)}</b><small>${esc(names[t.user_id]||"Player")} · ${ticketCategoryLabel(t.category)} · ${ticketDate(t.created_at)}</small></div><span class="ticket-status status-${esc(t.status)}">${ticketStatusLabel(t.status)}</span><button type="button" data-admin-ticket-open="${esc(t.id)}">مشاهده و پاسخ</button></article>`).join("")+'</div><div id="adminTicketDetail" class="ticket-detail" hidden></div>';
   }
 
   async function openAdminTicket(ticketId) {
