@@ -59,3 +59,5 @@
 .topbar-actions button:hover{transform:translateY(-2px);filter:brightness(1.08)}
 .ticket-empty,.ticket-hint{color:#8fa4b8;font-size:12px;line-height:2}
 @media(max-width:760px){.topbar-actions{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:1fr 1fr;width:100%;margin:0}.topbar-actions button{min-height:42px}.account-panel{grid-row:3!important}.topbar nav{grid-row:4!important}}
+
+.vexo-auth{z-index:100000!important}.vexo-auth.open{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}.vexo-auth:not(.open){display:none!important}body.auth-open{overflow:hidden}.vexo-auth-card input[type=email]{direction:ltr;text-align:left}
