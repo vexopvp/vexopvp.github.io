@@ -446,10 +446,11 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
       `${j.users.length} حساب | نمایش حداکثر ۵۰۰ کاربر`;
 
     $("adminUsers").innerHTML =
-      '<table><thead><tr><th>نام ماینکرفت</th><th>نقش</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody>' +
+      '<table><thead><tr><th>نام بازیکن</th><th>ایمیل</th><th>نقش</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody>' +
       j.users.map(u => `
         <tr>
-          <td>${esc(u.username)}</td>
+          <td>${esc(u.display_name || u.username)}</td>
+          <td dir="ltr">${esc(u.email || "—")}</td>
           <td>${esc(u.role === "owner" ? "OWNER" : u.role === "dev" ? "DEV" : "PLAYER")}</td>
           <td>${u.is_banned ? "مسدود" : "فعال"}</td>
           <td>
