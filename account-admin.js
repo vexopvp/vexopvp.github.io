@@ -24,7 +24,8 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
   const bar = document.createElement("div");
   bar.className = "account-panel";
   bar.innerHTML = `
-    <button id="vexoAccountBtn">ورود / ثبت‌نام</button>
+    <button id="vexoAccountBtn">ورود / حساب من</button>
+    <button id="vexoSignupQuick" class="signup-quick">ثبت‌نام</button>
     <span id="vexoRole" class="role-pill" hidden></span>
     <button id="vexoAdminBtn" hidden>پنل مدیریت</button>
     <button id="vexoSecurityBtn" hidden>امنیت من</button>
@@ -105,6 +106,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
   const close = () => auth.classList.remove("open");
 
   $("vexoAccountBtn").onclick = open;
+  $("vexoSignupQuick").onclick = () => { open(); $("vUsername").focus(); };
   $("authClose").onclick = close;
   $("adminClose").onclick = () => admin.classList.remove("open");
   $("vexoSecurityBtn").onclick = async () => {
