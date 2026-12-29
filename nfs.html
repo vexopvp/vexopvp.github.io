@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070b09"><title>VEXOPVP — Need for Speed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#070b09;color:#f4f8f2;font-family:Vazirmatn,sans-serif}body{overflow-x:hidden}.game-wrap{max-width:1120px;margin:auto;padding:18px}.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.brand{font:900 17px Orbitron;color:#9cff35;direction:ltr}.back{color:#dce7dc;text-decoration:none;border:1px solid #344633;padding:8px 13px;border-radius:8px;font-size:12px}.heading{display:flex;align-items:end;justify-content:space-between;gap:10px;margin-bottom:12px}.heading h1{font:900 clamp(22px,4vw,36px) Orbitron;margin:0;direction:ltr}.heading p{color:#94a494;font-size:12px;margin:5px 0 0}.hud{display:flex;gap:9px;flex-wrap:wrap}.stat{background:#101a12;border:1px solid #293d2a;border-radius:9px;padding:8px 13px;min-width:100px}.stat small{display:block;color:#90a18f;font-size:10px}.stat b{font:800 17px Orbitron;color:#9cff35}.stage{position:relative;border:1px solid #40563b;border-radius:16px;overflow:hidden;background:#101810;box-shadow:0 25px 80px #0009}.stage canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;touch-action:none}.overlay{position:absolute;inset:0;display:grid;place-items:center;background:#0308039c;backdrop-filter:blur(4px);text-align:center;padding:20px}.overlay.hidden{display:none}.panel{max-width:420px;padding:25px;border:1px solid #6b9848;border-radius:15px;background:#0b130deF;box-shadow:0 0 55px #9cff3515}.panel h2{margin:0 0 8px;color:#9cff35}.panel p{font-size:12px;line-height:2;color:#b5c3b4}.main-btn{border:0;border-radius:9px;padding:12px 24px;background:#9cff35;color:#10170b;font:900 13px Vazirmatn;cursor:pointer}.hint{font-size:11px;color:#9aaa98;line-height:2;margin:13px 0 0}.controls{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:13px;direction:ltr}.steer,.pedals{display:flex;gap:9px}.control{width:64px;height:58px;border:1px solid #506c42;border-radius:12px;background:linear-gradient(#1b2b1d,#0d150f);color:#eaf4e7;font:800 20px Vazirmatn;touch-action:none;user-select:none;box-shadow:inset 0 0 20px #9cff3508}.control:active,.control.pressed{background:#9cff35;color:#10170b;transform:translateY(1px)}.control.gas{height:68px;width:78px;color:#9cff35}.control.nitro{height:68px;width:78px;color:#59dfff;border-color:#24647a}.control.brake{color:#ff7777}.keyboard{font-size:11px;color:#829281;text-align:center;margin:12px 0}.mobile-label{display:none}@media(max-width:650px){.game-wrap{padding:12px}.heading{align-items:start;flex-direction:column}.stage canvas{aspect-ratio:4/5}.controls{margin-top:12px}.control{width:55px;height:55px}.control.gas,.control.nitro{width:70px;height:64px}.keyboard{display:none}.mobile-label{display:block;color:#879887;font-size:10px;text-align:center;margin-top:8px}}@media(hover:none){.control{min-height:58px}}
+</style></head>
+<body><main class="game-wrap">
+<header class="bar"><span class="brand">VEXOPVP / ARCADE</span><a class="back" href="index.html">← بازگشت به سایت</a></header>
+<div class="heading"><div><h1>NEED FOR SPEED</h1><p>جاده رو بگیر؛ نیترو رو برای لحظه مناسب نگه دار.</p></div><div class="hud"><div class="stat"><small>سرعت</small><b id="speed">0 KM/H</b></div><div class="stat"><small>امتیاز</small><b id="score">00000</b></div><div class="stat"><small>نیترو</small><b id="nitro">100%</b></div></div></div>
+<section class="stage"><canvas id="game" width="960" height="540" aria-label="بازی رانندگی"></canvas><div class="overlay" id="overlay"><div class="panel"><h2 id="panelTitle">READY TO RACE?</h2><p id="panelText">با ماشین آبی وارد جاده شو. از موانع دوری کن و با نیترو سرعت بگیر.</p><button class="main-btn" id="start">شروع بازی</button><p class="hint">کامپیوتر: ← → یا A / D برای فرمان، ↑ یا W گاز، ↓ یا S ترمز، Space نیترو</p></div></div></section>
+<div class="controls"><div class="steer"><button class="control" data-key="left" aria-label="چپ">◀</button><button class="control" data-key="right" aria-label="راست">▶</button></div><div class="pedals"><button class="control brake" data-key="brake">ترمز</button><button class="control nitro" data-key="nitro">N₂O</button><button class="control gas" data-key="gas">گاز</button></div></div>
+<p class="keyboard">PC: A / D یا ← / → فرمان · W / ↑ گاز · S / ↓ ترمز · Space نیترو</p><p class="mobile-label">برای بازی در موبایل، دکمه‌های پایین صفحه را نگه دار.</p>
+</main>
+<script>
+(()=>{
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
+const keys={left:false,right:false,gas:false,brake:false,nitro:false};
+let running=false,ended=false,speed=0,score=0,nitro=100,x=0,roadOffset=0,last=0,spawn=0,traffic=[];
+const W=960,H=540;
+function press(k,v){keys[k]=v}
+document.querySelectorAll('[data-key]').forEach(b=>{const k=b.dataset.key;b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);press(k,true);b.classList.add('pressed')});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>{press(k,false);b.classList.remove('pressed')}))});
+window.addEventListener('keydown',e=>{const m={ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right',ArrowUp:'gas',w:'gas',ArrowDown:'brake',s:'brake',' ':'nitro'};if(m[e.key]){e.preventDefault();press(m[e.key],true)}});
+window.addEventListener('keyup',e=>{const m={ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right',ArrowUp:'gas',w:'gas',ArrowDown:'brake',s:'brake',' ':'nitro'};if(m[e.key])press(m[e.key],false)});
+function roadCurve(y){return Math.sin(roadOffset*.0007+y*.002)*45}
+function drawCar(cx,cy,scale,color='#126be8',enemy=false){
+ctx.save();ctx.translate(cx,cy);ctx.scale(scale,scale);
+ctx.fillStyle='#050807';ctx.fillRect(-35,-9,12,30);ctx.fillRect(23,-9,12,30);
+ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(-34,42);ctx.lineTo(-38,8);ctx.lineTo(-27,-34);ctx.lineTo(27,-34);ctx.lineTo(38,8);ctx.lineTo(34,42);ctx.closePath();ctx.fill();
+ctx.fillStyle='#83c9ed';ctx.beginPath();ctx.moveTo(-24,4);ctx.lineTo(-19,-24);ctx.lineTo(19,-24);ctx.lineTo(24,4);ctx.closePath();ctx.fill();
+ctx.fillStyle='#152a3a';ctx.fillRect(-21,7,42,9);ctx.fillStyle='#e7f2ff';ctx.fillRect(-29,28,12,5);ctx.fillRect(17,28,12,5);ctx.fillStyle='#d63232';ctx.fillRect(-29,34,11,5);ctx.fillRect(18,34,11,5);
+ctx.fillStyle='#c9d4db';ctx.fillRect(-37,42,74,5);ctx.restore();
+}
+function draw(){
+const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#607e9c');sky.addColorStop(.55,'#f1a36b');sky.addColorStop(1,'#3b3c35');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+ctx.fillStyle='#243b2b';ctx.beginPath();ctx.moveTo(0,280);ctx.lineTo(180,110);ctx.lineTo(340,280);ctx.fill();ctx.beginPath();ctx.moveTo(600,280);ctx.lineTo(790,95);ctx.lineTo(960,280);ctx.fill();
+ctx.fillStyle='#416342';for(let i=0;i<22;i++){let px=(i*173+roadOffset*.13)%W,py=185+(i%5)*18;ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px-17,py+42);ctx.lineTo(px+17,py+42);ctx.fill()}
+const c=roadCurve(300);ctx.fillStyle='#343b3c';ctx.beginPath();ctx.moveTo(0,260);ctx.lineTo(W,260);ctx.lineTo(W,540);ctx.lineTo(0,540);ctx.fill();
+ctx.fillStyle='#687176';ctx.beginPath();ctx.moveTo(390+c,260);ctx.lineTo(570+c,260);ctx.lineTo(900,540);ctx.lineTo(60,540);ctx.fill();
+ctx.strokeStyle='#e6e9e5';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(390+c,260);ctx.lineTo(60,540);ctx.moveTo(570+c,260);ctx.lineTo(900,540);ctx.stroke();
+ctx.strokeStyle='#f4d43c';ctx.lineWidth=5;ctx.setLineDash([35,28]);ctx.lineDashOffset=-roadOffset*.7;ctx.beginPath();ctx.moveTo(480+c,260);ctx.lineTo(480,540);ctx.stroke();ctx.setLineDash([]);
+for(let i=0;i<traffic.length;i++){let t=traffic[i],yy=t.y;let xx=480+(t.lane*180)*(yy/H)+roadCurve(yy);drawCar(xx,yy,.35+yy/H*.8,'#d94b37',true)}
+// Blue classic sedan / Peykan-inspired player car
+drawCar(480+x,425,1.35,'#0875ef');
+ctx.fillStyle='#fff';ctx.font='bold 14px Vazirmatn';ctx.textAlign='center';ctx.fillText('VEXO RACING',480+x,512);
+if(speed>105){ctx.fillStyle='rgba(255,255,255,.2)';for(let i=0;i<14;i++){let yy=(i*47+roadOffset*1.6)%H;ctx.fillRect(100+(i*71)%760,yy,2,24)}}
+if(keys.nitro&&nitro>0&&speed>20){ctx.fillStyle='#48dfff';ctx.shadowColor='#48dfff';ctx.shadowBlur=22;ctx.beginPath();ctx.moveTo(455+x,480);ctx.lineTo(465+x,480+Math.random()*38);ctx.lineTo(475+x,480);ctx.fill();ctx.shadowBlur=0}
+const vignette=ctx.createRadialGradient(480,270,120,480,270,580);vignette.addColorStop(0,'transparent');vignette.addColorStop(1,'rgba(0,0,0,.38)');ctx.fillStyle=vignette;ctx.fillRect(0,0,W,H);
+}
+function frame(ts){if(!running){draw();return}let dt=Math.min((ts-last)/16.67||1,2);last=ts;
+if(keys.gas)speed=Math.min(220,speed+1.05*dt);else speed=Math.max(55,speed-.25*dt);
+if(keys.brake)speed=Math.max(0,speed-2.2*dt);
+if(keys.nitro&&nitro>0){speed=Math.min(280,speed+2.0*dt);nitro=Math.max(0,nitro-.34*dt)}else nitro=Math.min(100,nitro+.055*dt);
+if(keys.left)x=Math.max(-270,x-5.2*dt);if(keys.right)x=Math.min(270,x+5.2*dt);
+roadOffset+=speed*dt;score+=Math.floor(speed*dt*.08);spawn+=dt;
+if(spawn>75){spawn=0;traffic.push({y:245,lane:Math.random()>.5?1:-1})}
+traffic.forEach(t=>t.y+=speed*.85*dt);traffic=traffic.filter(t=>t.y<610);
+for(const t of traffic){let tx=480+t.lane*180*(t.y/H)+roadCurve(t.y);if(t.y>375&&t.y<485&&Math.abs(tx-(480+x))<55){running=false;ended=true;$('panelTitle').textContent='RACE OVER';$('panelText').textContent='امتیاز این دور: '+score.toLocaleString('fa-IR');$('start').textContent='دوباره بازی کن';$('overlay').classList.remove('hidden');break}}
+$('speed').textContent=Math.round(speed)+' KM/H';$('score').textContent=String(score).padStart(5,'0');$('nitro').textContent=Math.round(nitro)+'%';draw();if(running)requestAnimationFrame(frame)}
+$('start').addEventListener('click',()=>{speed=0;score=0;nitro=100;x=0;roadOffset=0;traffic=[];spawn=0;ended=false;running=true;$('overlay').classList.add('hidden');last=performance.now();requestAnimationFrame(frame)});
+draw();
+})();
+</script></body></html>
