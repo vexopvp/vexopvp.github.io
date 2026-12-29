@@ -19,13 +19,23 @@
   <link rel="stylesheet" href="design.css">
   <link rel="stylesheet" href="digital.css">
   <link rel="stylesheet" href="responsive.css">
+
+<style>
+.nfs-promo{max-width:1084px;margin:0 auto 110px;padding:34px 40px;display:grid;grid-template-columns:1fr 1.4fr;align-items:center;gap:30px;border:1px solid #9cff3538;border-radius:18px;background:radial-gradient(ellipse at 18% 55%,#263d22,#0b110d 68%);overflow:hidden}
+.nfs-promo-copy h2{font:900 clamp(27px,4vw,42px) Orbitron,sans-serif;direction:ltr;text-align:right;margin:13px 0}
+.nfs-promo-copy p{color:#aab8ad;font-size:13px;line-height:2;margin:0 0 22px}
+.nfs-promo-art{height:170px;display:grid;place-items:center;position:relative}
+.nfs-promo-art span{font:900 120px Orbitron;color:#9cff35;text-shadow:0 0 35px #9cff3580;transform:skew(-12deg)}
+.nfs-promo-art i{position:absolute;width:230px;height:80px;border:1px solid #9cff3540;border-radius:50%;transform:rotate(-18deg);box-shadow:0 0 30px #9cff3515}
+@media(max-width:650px){.nfs-promo{margin:0 18px 75px;padding:24px 20px;grid-template-columns:1fr;gap:5px;text-align:center}.nfs-promo-art{height:115px}.nfs-promo-art span{font-size:85px}.nfs-promo-copy .eyebrow{justify-content:center}.nfs-promo-copy h2{text-align:center}.nfs-promo-copy .btn{justify-content:center;width:100%}}
+</style>
 </head>
 <body>
   <div class="noise"></div><div class="orb orb-one"></div><div class="orb orb-two"></div>
   <header class="topbar">
     <a class="brand" href="#home" aria-label="VEXOPVP home"><span class="brand-mark"><img src="apple-touch-icon.png" alt="VEXOPVP"></span><span>VEXO<span class="green">PVP</span></span></a>
     <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو">☰</button>
-    <nav id="nav"><a href="#home">خانه</a><a href="#live">وضعیت سرور</a><a href="#modes">گیم‌مود</a><a href="#voice">ویس چت</a><a href="#ranks">رنک‌ها</a><a href="#streamers">استریمرها</a><a href="#tickets">پشتیبانی</a><a href="#network">امکانات</a><a href="#community">ارتباط</a></nav>
+    <nav id="nav"><a href="#home">خانه</a><a href="#live">وضعیت سرور</a><a href="#modes">گیم‌مود</a><a href="nfs.html">نید فور اسپید</a><a href="#voice">ویس چت</a><a href="#ranks">رنک‌ها</a><a href="#streamers">استریمرها</a><a href="#tickets">پشتیبانی</a><a href="#network">امکانات</a><a href="#community">ارتباط</a></nav>
     <div class="topbar-actions">
       <button id="staticLoginCta" class="topbar-login" type="button">ورود</button>
       <button id="staticSignupCta" class="topbar-signup" type="button">ثبت‌نام رایگان</button>
@@ -74,6 +84,17 @@
         <div class="mode-art"><div class="mode-ring"></div><div class="swords">⚔</div><span class="mode-number">01</span></div>
         <div class="mode-copy"><span class="eyebrow">THE ONLY WAY IS UP</span><h2>PRACTICE <span class="green">MODERN</span></h2><p>تمرین کن، مهارتت رو ارتقا بده و توی میدان نبرد VEXOPVP بدرخش.</p><div class="mode-tags"><span>CRYSTAL PVP</span><span>MACE PVP</span><span>DUELS</span></div></div>
         <div class="mode-arrow">↗</div>
+      </div>
+    </section>
+
+
+    <section class="nfs-promo" id="nfs">
+      <div class="nfs-promo-art" aria-hidden="true"><span>V</span><i></i></div>
+      <div class="nfs-promo-copy" dir="rtl">
+        <span class="eyebrow">VEXOPVP ARCADE</span>
+        <h2>NEED FOR <span class="green">SPEED</span></h2>
+        <p>پشت فرمان بشین، مسیر رو بگیر و با نیترو رکوردت رو جابه‌جا کن.</p>
+        <a class="btn primary" href="nfs.html">ورود به بازی نید فور اسپید <span>↗</span></a>
       </div>
     </section>
 
